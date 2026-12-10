@@ -1,0 +1,5 @@
+{"utc": "2026-12-10T09:43:40.553967+00:00", "pid": 25592, "incident": "INC-11", "event": "run_started", "variant": "no-checkpoint"}
+{"utc": "2026-12-10T09:43:40.554107+00:00", "pid": 25592, "incident": "INC-11", "event": "dispatch_allowed", "tool": "read_evidence"}
+{"utc": "2026-12-10T09:43:40.571105+00:00", "pid": 25592, "incident": "INC-11", "event": "tool_read", "attempt": 1, "chars": 84, "ms": 17}
+{"utc": "2026-12-10T09:43:40.571232+00:00", "pid": 25592, "incident": "INC-11", "event": "context_compacted", "before": 84, "after": 84}
+{"utc": "2026-12-10T09:43:40.571267+00:00", "pid": 25592, "incident": "INC-11", "event": "run_paused", "checkpoint": false}

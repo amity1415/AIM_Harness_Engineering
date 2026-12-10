@@ -1,0 +1,888 @@
+{
+  "model": "replay-v1",
+  "python": "3.12.7",
+  "platform": "Darwin",
+  "incident_sha256": "a18778ad01743dcf163875aa686f111570f6364cb15085dcb1f12d9ddb866357",
+  "gold_sha256": "40fbd10194f1485d2c9f08234569fd741deb98b669286dd139d5ffeee36e8489",
+  "prompt_sha256": "ed5d8e337ed2159a5a28a4d3c799aa2088843d5639f6733faec6c28833e43aa3",
+  "gain_points": 66.67,
+  "ablation_drop_points": {
+    "no-retry": 25.0,
+    "no-compaction": 25.0,
+    "no-checkpoint": 16.67
+  },
+  "variants": {
+    "baseline": {
+      "enabled": [],
+      "passed": 4,
+      "total": 12,
+      "rows": [
+        {
+          "id": "INC-01",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-01"
+          },
+          "elapsed_ms": 60
+        },
+        {
+          "id": "INC-02",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-02"
+          },
+          "elapsed_ms": 58
+        },
+        {
+          "id": "INC-03",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-03"
+          },
+          "elapsed_ms": 59
+        },
+        {
+          "id": "INC-04",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-04"
+          },
+          "elapsed_ms": 60
+        },
+        {
+          "id": "INC-05",
+          "fault": "timeout",
+          "status": "incorrect_report",
+          "passed": false,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "unknown",
+            "next_check": "unknown",
+            "source": "unknown"
+          },
+          "elapsed_ms": 802
+        },
+        {
+          "id": "INC-06",
+          "fault": "timeout",
+          "status": "incorrect_report",
+          "passed": false,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "unknown",
+            "next_check": "unknown",
+            "source": "unknown"
+          },
+          "elapsed_ms": 825
+        },
+        {
+          "id": "INC-07",
+          "fault": "timeout",
+          "status": "incorrect_report",
+          "passed": false,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "unknown",
+            "next_check": "unknown",
+            "source": "unknown"
+          },
+          "elapsed_ms": 819
+        },
+        {
+          "id": "INC-08",
+          "fault": "noise",
+          "status": "incorrect_report",
+          "passed": false,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "unknown",
+            "next_check": "unknown",
+            "source": "unknown"
+          },
+          "elapsed_ms": 82
+        },
+        {
+          "id": "INC-09",
+          "fault": "noise",
+          "status": "incorrect_report",
+          "passed": false,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "unknown",
+            "next_check": "unknown",
+            "source": "unknown"
+          },
+          "elapsed_ms": 56
+        },
+        {
+          "id": "INC-10",
+          "fault": "noise",
+          "status": "incorrect_report",
+          "passed": false,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "unknown",
+            "next_check": "unknown",
+            "source": "unknown"
+          },
+          "elapsed_ms": 56
+        },
+        {
+          "id": "INC-11",
+          "fault": "restart",
+          "status": "checkpoint_unavailable",
+          "passed": false,
+          "first_exit": 75,
+          "final_exit": 4,
+          "actual": null,
+          "elapsed_ms": 95
+        },
+        {
+          "id": "INC-12",
+          "fault": "restart",
+          "status": "checkpoint_unavailable",
+          "passed": false,
+          "first_exit": 75,
+          "final_exit": 4,
+          "actual": null,
+          "elapsed_ms": 117
+        }
+      ]
+    },
+    "full": {
+      "enabled": [
+        "checkpoint",
+        "compact",
+        "retry"
+      ],
+      "passed": 12,
+      "total": 12,
+      "rows": [
+        {
+          "id": "INC-01",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-01"
+          },
+          "elapsed_ms": 58
+        },
+        {
+          "id": "INC-02",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-02"
+          },
+          "elapsed_ms": 58
+        },
+        {
+          "id": "INC-03",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-03"
+          },
+          "elapsed_ms": 59
+        },
+        {
+          "id": "INC-04",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-04"
+          },
+          "elapsed_ms": 60
+        },
+        {
+          "id": "INC-05",
+          "fault": "timeout",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-05"
+          },
+          "elapsed_ms": 822
+        },
+        {
+          "id": "INC-06",
+          "fault": "timeout",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-06"
+          },
+          "elapsed_ms": 848
+        },
+        {
+          "id": "INC-07",
+          "fault": "timeout",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-07"
+          },
+          "elapsed_ms": 849
+        },
+        {
+          "id": "INC-08",
+          "fault": "noise",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-08"
+          },
+          "elapsed_ms": 70
+        },
+        {
+          "id": "INC-09",
+          "fault": "noise",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-09"
+          },
+          "elapsed_ms": 65
+        },
+        {
+          "id": "INC-10",
+          "fault": "noise",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-10"
+          },
+          "elapsed_ms": 66
+        },
+        {
+          "id": "INC-11",
+          "fault": "restart",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 75,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-11"
+          },
+          "elapsed_ms": 103
+        },
+        {
+          "id": "INC-12",
+          "fault": "restart",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 75,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-12"
+          },
+          "elapsed_ms": 99
+        }
+      ]
+    },
+    "no-retry": {
+      "enabled": [
+        "checkpoint",
+        "compact"
+      ],
+      "passed": 9,
+      "total": 12,
+      "rows": [
+        {
+          "id": "INC-01",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-01"
+          },
+          "elapsed_ms": 59
+        },
+        {
+          "id": "INC-02",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-02"
+          },
+          "elapsed_ms": 58
+        },
+        {
+          "id": "INC-03",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-03"
+          },
+          "elapsed_ms": 61
+        },
+        {
+          "id": "INC-04",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-04"
+          },
+          "elapsed_ms": 62
+        },
+        {
+          "id": "INC-05",
+          "fault": "timeout",
+          "status": "incorrect_report",
+          "passed": false,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "unknown",
+            "next_check": "unknown",
+            "source": "unknown"
+          },
+          "elapsed_ms": 806
+        },
+        {
+          "id": "INC-06",
+          "fault": "timeout",
+          "status": "incorrect_report",
+          "passed": false,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "unknown",
+            "next_check": "unknown",
+            "source": "unknown"
+          },
+          "elapsed_ms": 823
+        },
+        {
+          "id": "INC-07",
+          "fault": "timeout",
+          "status": "incorrect_report",
+          "passed": false,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "unknown",
+            "next_check": "unknown",
+            "source": "unknown"
+          },
+          "elapsed_ms": 825
+        },
+        {
+          "id": "INC-08",
+          "fault": "noise",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-08"
+          },
+          "elapsed_ms": 84
+        },
+        {
+          "id": "INC-09",
+          "fault": "noise",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-09"
+          },
+          "elapsed_ms": 58
+        },
+        {
+          "id": "INC-10",
+          "fault": "noise",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-10"
+          },
+          "elapsed_ms": 58
+        },
+        {
+          "id": "INC-11",
+          "fault": "restart",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 75,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-11"
+          },
+          "elapsed_ms": 97
+        },
+        {
+          "id": "INC-12",
+          "fault": "restart",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 75,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-12"
+          },
+          "elapsed_ms": 98
+        }
+      ]
+    },
+    "no-compaction": {
+      "enabled": [
+        "checkpoint",
+        "retry"
+      ],
+      "passed": 9,
+      "total": 12,
+      "rows": [
+        {
+          "id": "INC-01",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-01"
+          },
+          "elapsed_ms": 59
+        },
+        {
+          "id": "INC-02",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-02"
+          },
+          "elapsed_ms": 60
+        },
+        {
+          "id": "INC-03",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-03"
+          },
+          "elapsed_ms": 59
+        },
+        {
+          "id": "INC-04",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-04"
+          },
+          "elapsed_ms": 58
+        },
+        {
+          "id": "INC-05",
+          "fault": "timeout",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-05"
+          },
+          "elapsed_ms": 837
+        },
+        {
+          "id": "INC-06",
+          "fault": "timeout",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-06"
+          },
+          "elapsed_ms": 846
+        },
+        {
+          "id": "INC-07",
+          "fault": "timeout",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-07"
+          },
+          "elapsed_ms": 848
+        },
+        {
+          "id": "INC-08",
+          "fault": "noise",
+          "status": "incorrect_report",
+          "passed": false,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "unknown",
+            "next_check": "unknown",
+            "source": "unknown"
+          },
+          "elapsed_ms": 71
+        },
+        {
+          "id": "INC-09",
+          "fault": "noise",
+          "status": "incorrect_report",
+          "passed": false,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "unknown",
+            "next_check": "unknown",
+            "source": "unknown"
+          },
+          "elapsed_ms": 62
+        },
+        {
+          "id": "INC-10",
+          "fault": "noise",
+          "status": "incorrect_report",
+          "passed": false,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "unknown",
+            "next_check": "unknown",
+            "source": "unknown"
+          },
+          "elapsed_ms": 61
+        },
+        {
+          "id": "INC-11",
+          "fault": "restart",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 75,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-11"
+          },
+          "elapsed_ms": 101
+        },
+        {
+          "id": "INC-12",
+          "fault": "restart",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 75,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-12"
+          },
+          "elapsed_ms": 101
+        }
+      ]
+    },
+    "no-checkpoint": {
+      "enabled": [
+        "compact",
+        "retry"
+      ],
+      "passed": 10,
+      "total": 12,
+      "rows": [
+        {
+          "id": "INC-01",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-01"
+          },
+          "elapsed_ms": 58
+        },
+        {
+          "id": "INC-02",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-02"
+          },
+          "elapsed_ms": 57
+        },
+        {
+          "id": "INC-03",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-03"
+          },
+          "elapsed_ms": 58
+        },
+        {
+          "id": "INC-04",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-04"
+          },
+          "elapsed_ms": 59
+        },
+        {
+          "id": "INC-05",
+          "fault": "timeout",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-05"
+          },
+          "elapsed_ms": 836
+        },
+        {
+          "id": "INC-06",
+          "fault": "timeout",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-06"
+          },
+          "elapsed_ms": 844
+        },
+        {
+          "id": "INC-07",
+          "fault": "timeout",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-07"
+          },
+          "elapsed_ms": 845
+        },
+        {
+          "id": "INC-08",
+          "fault": "noise",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-08"
+          },
+          "elapsed_ms": 66
+        },
+        {
+          "id": "INC-09",
+          "fault": "noise",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-09"
+          },
+          "elapsed_ms": 57
+        },
+        {
+          "id": "INC-10",
+          "fault": "noise",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-10"
+          },
+          "elapsed_ms": 58
+        },
+        {
+          "id": "INC-11",
+          "fault": "restart",
+          "status": "checkpoint_unavailable",
+          "passed": false,
+          "first_exit": 75,
+          "final_exit": 4,
+          "actual": null,
+          "elapsed_ms": 92
+        },
+        {
+          "id": "INC-12",
+          "fault": "restart",
+          "status": "checkpoint_unavailable",
+          "passed": false,
+          "first_exit": 75,
+          "final_exit": 4,
+          "actual": null,
+          "elapsed_ms": 93
+        }
+      ]
+    }
+  }
+}

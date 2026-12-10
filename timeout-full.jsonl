@@ -1,0 +1,9 @@
+{"utc": "2026-12-10T09:43:28.441015+00:00", "pid": 25479, "incident": "INC-05", "event": "run_started", "variant": "full"}
+{"utc": "2026-12-10T09:43:28.441163+00:00", "pid": 25479, "incident": "INC-05", "event": "dispatch_allowed", "tool": "read_evidence"}
+{"utc": "2026-12-10T09:43:29.194183+00:00", "pid": 25479, "incident": "INC-05", "event": "tool_timeout", "attempt": 1, "ms": 753}
+{"utc": "2026-12-10T09:43:29.221819+00:00", "pid": 25479, "incident": "INC-05", "event": "tool_read", "attempt": 2, "chars": 92, "ms": 27}
+{"utc": "2026-12-10T09:43:29.222002+00:00", "pid": 25479, "incident": "INC-05", "event": "context_compacted", "before": 92, "after": 92}
+{"utc": "2026-12-10T09:43:29.222485+00:00", "pid": 25479, "incident": "INC-05", "event": "checkpoint_saved", "phase": "ready"}
+{"utc": "2026-12-10T09:43:29.222558+00:00", "pid": 25479, "incident": "INC-05", "event": "report_validated"}
+{"utc": "2026-12-10T09:43:29.222888+00:00", "pid": 25479, "incident": "INC-05", "event": "checkpoint_saved", "phase": "done"}
+{"utc": "2026-12-10T09:43:29.222941+00:00", "pid": 25479, "incident": "INC-05", "event": "run_finished"}
