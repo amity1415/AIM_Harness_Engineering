@@ -1,0 +1,11 @@
+{"utc": "2026-12-11T16:45:10.612891+00:00", "pid": 40479, "incident": "INC-13", "event": "run_started", "variant": "no-compaction"}
+{"utc": "2026-12-11T16:45:11.812618+00:00", "pid": 40479, "incident": "INC-13", "event": "model_call", "step": 1, "ms": 1199, "attempts": 1, "tokens_in": 372, "tokens_out": 22}
+{"utc": "2026-12-11T16:45:11.812808+00:00", "pid": 40479, "incident": "INC-13", "event": "dispatch_allowed", "tool": "read_evidence"}
+{"utc": "2026-12-11T16:45:11.844984+00:00", "pid": 40479, "incident": "INC-13", "event": "tool_read", "attempt": 1, "chars": 656, "ms": 32}
+{"utc": "2026-12-11T16:45:11.845512+00:00", "pid": 40479, "incident": "INC-13", "event": "checkpoint_saved", "phase": "ready"}
+{"utc": "2026-12-11T16:45:13.294552+00:00", "pid": 40479, "incident": "INC-13", "event": "model_call", "step": 2, "ms": 1449, "attempts": 1, "tokens_in": 574, "tokens_out": 32}
+{"utc": "2026-12-11T16:45:13.294935+00:00", "pid": 40479, "incident": "INC-13", "event": "report_rejected", "reason": "source must be the observation ID of the evidence you were given"}
+{"utc": "2026-12-11T16:45:14.629933+00:00", "pid": 40479, "incident": "INC-13", "event": "model_call", "step": 3, "ms": 1335, "attempts": 1, "tokens_in": 602, "tokens_out": 32}
+{"utc": "2026-12-11T16:45:14.630195+00:00", "pid": 40479, "incident": "INC-13", "event": "report_validated", "step": 3}
+{"utc": "2026-12-11T16:45:14.630759+00:00", "pid": 40479, "incident": "INC-13", "event": "checkpoint_saved", "phase": "done"}
+{"utc": "2026-12-11T16:45:14.630839+00:00", "pid": 40479, "incident": "INC-13", "event": "run_finished"}

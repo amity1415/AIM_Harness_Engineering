@@ -1,0 +1,82 @@
+{
+  "INC-01": {
+    "source": "obs-01",
+    "cause": "connection_pool_exhausted",
+    "next_check": "review_pool_metrics"
+  },
+  "INC-02": {
+    "source": "obs-02",
+    "cause": "index_refresh_lag",
+    "next_check": "review_index_lag"
+  },
+  "INC-03": {
+    "source": "obs-03",
+    "cause": "dependency_timeout",
+    "next_check": "review_upstream_latency"
+  },
+  "INC-04": {
+    "source": "obs-04",
+    "cause": "saturated_worker_queue",
+    "next_check": "review_queue_depth"
+  },
+  "INC-05": {
+    "source": "obs-05",
+    "cause": "dependency_timeout",
+    "next_check": "review_upstream_latency"
+  },
+  "INC-06": {
+    "source": "obs-06",
+    "cause": "saturated_worker_queue",
+    "next_check": "review_queue_depth"
+  },
+  "INC-07": {
+    "source": "obs-07",
+    "cause": "connection_pool_exhausted",
+    "next_check": "review_pool_metrics"
+  },
+  "INC-08": {
+    "source": "obs-08",
+    "cause": "index_refresh_lag",
+    "next_check": "review_index_lag"
+  },
+  "INC-09": {
+    "source": "obs-09",
+    "cause": "dependency_timeout",
+    "next_check": "review_upstream_latency"
+  },
+  "INC-10": {
+    "source": "obs-10",
+    "cause": "connection_pool_exhausted",
+    "next_check": "review_pool_metrics"
+  },
+  "INC-11": {
+    "source": "obs-11",
+    "cause": "index_refresh_lag",
+    "next_check": "review_index_lag"
+  },
+  "INC-12": {
+    "source": "obs-12",
+    "cause": "saturated_worker_queue",
+    "next_check": "review_queue_depth"
+  },
+  "INC-13": {
+    "source": "obs-13",
+    "cause": "saturated_worker_queue",
+    "next_check": "review_queue_depth"
+  },
+  "INC-14": {
+    "source": "obs-14",
+    "cause": "connection_pool_exhausted",
+    "next_check": "review_pool_metrics"
+  },
+  "INC-15": {
+    "source": "obs-15",
+    "cause": "connection_pool_exhausted",
+    "next_check": "review_pool_metrics"
+  },
+  "INC-16": {
+    "source": "obs-16",
+    "cause": "dependency_timeout",
+    "next_check": "review_upstream_latency"
+  }
+}

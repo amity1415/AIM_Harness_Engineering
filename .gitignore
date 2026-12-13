@@ -1,0 +1,13 @@
+# Secrets: never commit an API key
+.env
+**/.env
+
+# Local and generated files
+_original-course-backup.tar.gz
+~$*
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+runs/
+learner-harness/
