@@ -23,6 +23,7 @@ Harness-Engineering/                  the course folder
     │   ├── 04-module-4-checkpoint.md
     │   ├── 05-module-5-benchmark.md
     │   ├── 06-finish-and-compare.md
+    │   ├── 07-run-the-finished-project.md   how to use the agent once it's built
     │   ├── COMMANDS-macOS-vs-Windows.md   every command, side by side
     │   └── TROUBLESHOOTING.md             error message → fix
     └── learner-harness/              ← YOUR CODE goes here (you create it in Step 0)
@@ -41,6 +42,7 @@ Follow the guides in order. Don't skip ahead: each module builds on the files of
 | 4 | [Durable execution](guide/04-module-4-checkpoint.md) | 75 min | `store.py`, `run.py` | pause a run and finish it in a new process |
 | 5 | [Evaluation](guide/05-module-5-benchmark.md) | 75 min | `data/gold.json`*, `benchmark.py`, `tests/test_harness.py` | measure every feature with tests and a benchmark |
 | 6 | [Finish and compare](guide/06-finish-and-compare.md) | 15 min | nothing | prove your project matches the original |
+| 7 | [Run the finished project](guide/07-run-the-finished-project.md) | 20 min | nothing | use the agent: diagnose, compare setups, resume, benchmark |
 
 \* copied from `project/data/`, not typed. These two data files must be byte-for-byte identical so your results are comparable.
 

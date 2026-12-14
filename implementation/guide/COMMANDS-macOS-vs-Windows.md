@@ -77,7 +77,7 @@ Run this **straight after** a command to see how it ended:
 | 5 | `python -m triage.benchmark --model replay-v1 --out runs/offline-1` |
 | 5 | `python -m triage.benchmark --out runs/live-1 --trials 3` |
 
-Add `--model replay-v1` to any `python -m triage...` command to run offline without a key.
+Add `--model replay-v1` to any `python -m triage...` command to run offline without a key. For how to use the finished project (one incident, variants, pause and resume, benchmarks, choosing the model), see [Run the finished project](07-run-the-finished-project.md).
 
 ## If you're stuck on a module
 

@@ -133,4 +133,4 @@ Change the context selector (`compact_evidence` in `triage/tools.py`) so gpt-4o-
 4. Commit before the expensive step.
 5. Measure every feature with an ablation.
 
-**Back to:** [implementation/README.md](../README.md)
+**Next:** [Run the finished project](07-run-the-finished-project.md): how to use the agent now that it's built.

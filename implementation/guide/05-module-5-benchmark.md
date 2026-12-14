@@ -1048,4 +1048,4 @@ Fill in this table from `runs/live-1/report.json`:
 - See [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 - Last resort, from inside `learner-harness`: `python ../../build_stage.py 5 .` (Mac) or `python ..\..\build_stage.py 5 .` (Windows).
 
-**Next:** [Finish: compare your project with the original](06-finish-and-compare.md)
+**Next:** [Finish: compare your project with the original](06-finish-and-compare.md), then [Run the finished project](07-run-the-finished-project.md)
