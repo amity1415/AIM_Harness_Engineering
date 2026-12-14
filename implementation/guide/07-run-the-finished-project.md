@@ -291,4 +291,6 @@ Put your key in that `.env` (`code .env`). Then the same commands work there, fo
 
 For the macOS and Windows versions of file, folder and exit-code commands, see the [command cheat sheet](COMMANDS-macOS-vs-Windows.md).
 
+**See it run:** [Walkthrough: a live run of the finished project](08-walkthrough-live-run.md) shows every step on this page run against the live model, with screenshots.
+
 **Back to:** [implementation/README.md](../README.md)
