@@ -65,6 +65,7 @@ Run this **straight after** a command to see how it ended:
 | Module | Command |
 |---|---|
 | any | `python ../check.py N` (N = 1 to 5, or `all`; add `--diff` to see differences) |
+| finish | `python ../compare.py` (whole build vs the reference: files, tests, all 96 benchmark runs) |
 | 1 | `python -m triage.baseline INC-01` |
 | 2 | `python -m triage.tools INC-05 --retry` |
 | 2 | `python -m triage.tools INC-08 --compact` |

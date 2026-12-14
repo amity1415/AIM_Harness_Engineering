@@ -15,6 +15,7 @@ Harness-Engineering/                  the course folder
 └── implementation/                   ← you are here
     ├── README.md                     this page
     ├── check.py                      the progress checker (run it after every module)
+    ├── compare.py                    the comparator: your finished build vs project/
     ├── guide/
     │   ├── 00-setup.md               install Python + VS Code, create your workspace
     │   ├── 01-module-1-model-loop.md

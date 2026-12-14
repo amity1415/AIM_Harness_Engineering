@@ -22,6 +22,22 @@ ALL CHECKS PASSED. Your project is a complete replica of the reference.
 
 If anything says `[FAIL]`, fix the first one, save, and run the check again. `python ../check.py all --diff` shows every difference.
 
+### Then run the comparator
+
+`check.py` checks module by module. `compare.py` gives one final verdict on the whole build: it compares every file with `project/`, then runs the 13 tests and the full offline benchmark in **both** projects and compares the results (data hashes, the pass count for each variant, and the outcome and report of all 96 runs). It needs no API key. Run it from the same place (same on Mac and Windows):
+
+```bash
+python ../compare.py
+```
+
+Expected ending:
+
+```text
+RESULT: NO REAL DIFFERENCE. Your build matches the reference in every file and every result.
+```
+
+If it says `REAL DIFFERENCES FOUND`, it names the files and runs that differ. Fix the first file, then run it again. `python ../check.py all --diff` shows the exact lines.
+
 ---
 
 ## 6.2 Your finished folder
