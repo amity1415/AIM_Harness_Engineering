@@ -7,7 +7,7 @@
 
 ## Coding workbook
 
-Use the complete code listings and checks while recording each guided build. Follow the [project brief](PROJECT-BRIEF.md), then open [Module 1](code-along/01-model-loop.md), [Module 2](code-along/02-tools-context.md), [Module 3](code-along/03-guard-trace.md), [Module 4](code-along/04-checkpoint.md) and [Module 5](code-along/05-benchmark.md). The five guided-build segments total 120 minutes of the six-hour recording. [STEP-BY-STEP.md](STEP-BY-STEP.md) is the learner's checklist, and the [teaching deck](Harness-Engineering-Teaching-Deck.pptx) carries the theory segments.
+Use the complete code listings and checks while recording each guided build. Follow the [project brief](PROJECT-BRIEF.md), then open [Module 1](code-along/01-model-loop.md), [Module 2](code-along/02-tools-context.md), [Module 3](code-along/03-guard-trace.md), [Module 4](code-along/04-checkpoint.md) and [Module 5](code-along/05-benchmark.md). The five guided-build segments total 120 minutes of the six-hour recording. [HARNESS-ENGINEERING-THEORY.md](HARNESS-ENGINEERING-THEORY.md) explains the theory from zero for instructors and learners. [STEP-BY-STEP.md](STEP-BY-STEP.md) is the learner's checklist, and the [teaching deck](Harness-Engineering-Teaching-Deck.pptx) carries the theory segments.
 
 ## Why this topic
 
