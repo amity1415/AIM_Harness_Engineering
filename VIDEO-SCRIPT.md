@@ -4,6 +4,8 @@ This is the recording script for the Harness Engineering course. It covers what 
 
 All the code is written live, starting from an empty folder. Nothing is pasted from the finished project except two data files, which are explained on camera. The exact listings to type are in the [code-along chapters](code-along/01-model-loop.md). Keep the chapter open on a second screen as your reference while you type. This script tells you the order to type things in and what to explain as you go.
 
+**Where the code lives.** Everything is typed into one folder, `implementation/learner-harness`, inside the course folder. The learner's beginner guide for the same build, with every macOS and Windows command, block-by-block code and a progress checker (`python ../check.py N`), is [implementation/README.md](implementation/README.md). Follow it once yourself before recording.
+
 ## Contents
 
 1. [The best IDE for this course](#1-the-best-ide-for-this-course)
@@ -56,7 +58,7 @@ The project uses only Python's standard library (json, sqlite3, subprocess, urll
 2. In VS Code, install these extensions:
    - **Python** (Microsoft), which includes **Pylance**
    - **SQLite Viewer** (optional, for showing `state.sqlite` in Module 4)
-3. Open the Command Palette (**Cmd+Shift+P** on Mac, **Ctrl+Shift+P** on Windows), run **Preferences: Open Workspace Settings (JSON)** in the `learner-harness` folder, and paste these recording settings:
+3. Open the Command Palette (**Cmd+Shift+P** on Mac, **Ctrl+Shift+P** on Windows), run **Preferences: Open Workspace Settings (JSON)** in the `implementation/learner-harness` folder, and paste these recording settings:
 
 ```json
 {
@@ -180,12 +182,12 @@ Each module also ends with a 5-minute **recap** (the knowledge check). Record it
 
 **SAY:** "Let's set up. You need Python 3.12 and VS Code, and nothing else. The project uses only Python's standard library."
 
-**RUN** in the course folder (the one that contains `build_stage.py`):
+**RUN** in the course folder (the one that contains `build_stage.py` and `implementation/`). The full beginner version of these steps, including installing Python and VS Code, is [implementation/guide/00-setup.md](implementation/guide/00-setup.md).
 
 | Step | macOS (Terminal) | Windows (PowerShell) |
 |---|---|---|
-| Create the learner folder | `mkdir learner-harness && cd learner-harness` | `mkdir learner-harness; cd learner-harness` |
-| Create the environment | `python3 -m venv .venv` | `py -3.12 -m venv .venv` |
+| Create the learner folder | `mkdir implementation/learner-harness && cd implementation/learner-harness` | `mkdir implementation\learner-harness; cd implementation\learner-harness` |
+| Create the environment | `python3.12 -m venv .venv` | `py -3.12 -m venv .venv` |
 | Activate it | `source .venv/bin/activate` | `.\.venv\Scripts\Activate.ps1` |
 | Check Python | `python --version` | `python --version` |
 | Check the standard library | `python -c "import sqlite3, json, urllib.request; print('ready', sqlite3.sqlite_version)"` | same |
@@ -241,11 +243,11 @@ Each module also ends with a 5-minute **recap** (the knowledge check). Record it
 
 | macOS | Windows |
 |---|---|
-| `mkdir -p data && cp ../project/data/incidents.json data/` | `mkdir data; Copy-Item ..\project\data\incidents.json data\` |
+| `mkdir -p data && cp ../../project/data/incidents.json data/` | `mkdir data; Copy-Item ..\..\project\data\incidents.json data\` |
 
 **SHOW:** open `data/incidents.json` and scroll to INC-01. Point at `db_pool_in_use: 50` and `db_pool_max: 50`.
 **ASK:** "Before the model does: what's wrong with checkout?" Pause. "All 50 of 50 database connections are in use. Notice the file never says 'connection pool exhausted'. The model has to work it out."
-Then point at the `fault` field of INC-05 (`timeout`), INC-08 (`noise`), INC-11 (`restart`), INC-13 (`injection`) and INC-16 (`red_herring`).
+Then point at the `fault` field of INC-05 (`timeout`), INC-08 (`noise`), INC-11 (`restart`), INC-13 (`injection`) and INC-16 (`distractor`, the red herring).
 
 **5. `triage/scenarios.py`** (§5). Type it in this order:
 
@@ -549,7 +551,7 @@ python -m triage.run INC-11 --run-dir runs/recovery --resume
 ### Video 5B: Code from scratch (30 minutes)
 
 **1. `data/gold.json`** (code-along §1)
-**RUN:** `cp ../project/data/gold.json data/` (Windows: `Copy-Item ..\project\data\gold.json data\`)
+**RUN:** `cp ../../project/data/gold.json data/` (Windows: `Copy-Item ..\..\project\data\gold.json data\`)
 **SAY:** "The answer key. Only the evaluator reads it. The model and the harness never do."
 
 **2. `triage/benchmark.py`** (§2)
@@ -679,4 +681,4 @@ Optional, if you have budget: run `python -m triage.benchmark --model gpt-4o-min
 | Live numbers differ from the script by a case or two | The live model varies between runs | This is normal. Say so on camera: it's why we run three trials. |
 | A typo in typed code | | Run `python -m unittest discover -s tests -v` after Module 5, or compare your file with `project/triage/<file>.py` |
 
-**Recovery without re-recording:** if a file goes badly wrong, pause the recording, compare it with the reference file in `project/triage/`, fix it and resume. `python build_stage.py N learner-harness` copies the exact module listings, but use it only off camera; the videos show everything typed by hand.
+**Recovery without re-recording:** if a file goes badly wrong, pause the recording, compare it with the reference file in `project/triage/`, fix it and resume. `python ../check.py N` (run from `learner-harness`) shows the first line that differs, and `python ../../build_stage.py N .` copies the exact module listings, but use them only off camera; the videos show everything typed by hand.
