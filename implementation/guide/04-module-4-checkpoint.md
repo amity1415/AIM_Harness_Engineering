@@ -17,6 +17,15 @@
 - **The spec.** Each checkpoint records exactly what produced it: the incident, the variant, the model, and fingerprints of the data and the prompt. A different model must never finish another model's run.
 - **Exactly-once is impossible.** If the model answers and we crash before saving `done`, we'll call it again. No harness can promise exactly-once remote calls. What it can promise is: no repeated **committed** work.
 
+### Teaching notes for this module
+
+| Read before teaching | Where |
+|---|---|
+| Durable execution and its limit | [Theory](../../HARNESS-ENGINEERING-THEORY.md) section 6.7 · theory deck slide 23 |
+| The crash incidents INC-11 and 12 | [Project explained](../../PROJECT-EXPLAINED.md) sections 2 and 4 |
+
+**The story of this module:** real agents run long and processes die. Save progress at the two moments that matter, let a brand-new process carry on without repeating work, and refuse to mix runs. The live proof: INC-12 paused with exit 75, a new process finished it, and there was one evidence read and two model calls in total.
+
 ### New files this module
 
 ```text
@@ -57,6 +66,17 @@ class StateError(ValueError):
 - `CHECK (phase IN ('ready', 'done'))`: the database itself refuses any other phase.
 - `spec` and `payload` are stored as JSON text.
 
+> **🎓 Explain it: one row, two phases**
+>
+> The table can hold **one row** (`CHECK (id = 1)`), and `phase` can only be `ready` or `done`. A run directory therefore has exactly one current state, and the database itself refuses anything else.
+>
+> | Phase | Saved when | Payload | What a resume does |
+> |---|---|---|---|
+> | `ready` | The evidence was read and selected | The selected observation | Skips the read and model call 1; asks for the report |
+> | `done` | The report passed validation | The report | Returns it; no model call at all |
+>
+> Ask the room for each phase: *what would I need to carry on from here?* That question is how you design checkpoints for any agent.
+
 ### Block 2: the owner lock and the state database
 
 ```python
@@ -81,6 +101,14 @@ def open_store(directory):
 - `run_lock` opens a **separate** database, `owner.sqlite`, and starts a `BEGIN IMMEDIATE` transaction, which takes a write lock. `timeout=0` means: if someone else already owns this run, fail **immediately** instead of waiting.
 - `open_store` opens `state.sqlite` and creates the table if needed.
 - `@contextmanager` lets us use these with `with ...:`, so they always close properly.
+
+> **🎓 Explain it: why the lock is a separate database**
+>
+> `run_lock()` opens `owner.sqlite` with `timeout=0` and starts `BEGIN IMMEDIATE`, a write transaction it holds for the whole run. A second process trying the same thing fails **immediately** with "run directory busy", instead of waiting.
+>
+> It's a separate file from `state.sqlite` so that the lock's long-running transaction never blocks the checkpoints being committed in the state database. When the process exits, even by crashing, the operating system releases the lock.
+>
+> Why it matters: two processes resuming the same run would both call the model and both pay for it, and could overwrite each other's results.
 
 ### Block 3: save and load
 
@@ -163,6 +191,12 @@ def load(db, spec):
 
 ---
 
+> **🎓 Explain it: commits, and the spec check**
+>
+> - **`with db:`** wraps the insert in a transaction. When it returns, the data is on disk; the process can die a millisecond later and the checkpoint survives. That's the whole guarantee durable execution is built on.
+> - **`INSERT OR REPLACE`** moves the single row from `ready` to `done`.
+> - **`load()` compares the saved spec with the current one** and refuses on any difference: "incident, configuration, benchmark or model changed". A resume must be the *same experiment*, not a new one wearing the old one's results.
+
 ## Step 4.2: `triage/run.py`
 
 The main command-line program from now on. It runs one incident with one **variant** (which harness features are switched on), and can pause and resume. Create `triage/run.py`.
@@ -242,6 +276,19 @@ def execute(directory, case_id, variant, policy, resume=False, pause=False):
 
 This continues the same function (keep the 4-space indentation). The spec records the incident, variant, model identity, and SHA-256 fingerprints of the data and the prompt.
 
+> **🎓 Explain it: what each field of the spec protects**
+>
+> | Spec field | What it prevents |
+> |---|---|
+> | `incident` | Finishing INC-11's run with INC-12's evidence |
+> | `variant` | Resuming a `full` run as `no-guard` (mixing treatments) |
+> | `model` | gpt-4o-mini finishing a run gpt-5.5 started |
+> | `fixture_sha256` | Resuming after someone edited `incidents.json` |
+> | `prompt_sha256` | Resuming after someone changed the prompt |
+> | `schema` | Reading a checkpoint written by an older format |
+>
+> This is how a harness keeps an experiment honest across processes: the checkpoint records exactly what produced it.
+
 ### Block 4: `execute`: the body
 
 ```python
@@ -280,6 +327,18 @@ Read this slowly; it's the heart of the module.
 - Then generate the report and save `done`.
 
 The slow, costly steps (model calls) happen **between** commits.
+
+> **🎓 Explain it: where a crash can happen, and what it costs**
+>
+> | The process dies… | What survives | On `--resume` |
+> |---|---|---|
+> | Before the `ready` checkpoint | Nothing | "no committed checkpoint": start a fresh run |
+> | Between `ready` and `done` | The selected evidence | Only model call 2 runs again; no second read |
+> | After `done` | The report | The cached report is returned; zero model calls |
+>
+> **The limit to state honestly:** if the provider answers call 2 and the process dies before `done` commits, call 2 is made again after the resume. No harness can promise *exactly once* for a remote call. What it can promise is no repeated **committed** work.
+>
+> `--pause-after-read` is how the course simulates the crash on purpose: it stops right after the `ready` checkpoint, which is the most interesting place to die.
 
 ### Block 5: the command-line entry point
 
@@ -444,6 +503,19 @@ if __name__ == "__main__":
 </details>
 
 ---
+
+> **🎓 Explain it: exit codes are part of the contract**
+>
+> | Code | Meaning | Who uses it |
+> |---|---|---|
+> | 0 | Report printed | Everyone |
+> | 3 | Denied (guard, or step budget exhausted) | The benchmark counts it as `denied` |
+> | 4 | State error: no checkpoint, changed spec, busy run | Distinguishes "can't resume" from a crash |
+> | 5 | Model or run error | Network problems, provider errors |
+> | 6 | An unguarded harness would have run something unsafe | The `no-guard` safety count |
+> | 75 | Paused on purpose | The benchmark's signal to resume in a new process |
+>
+> 75 is the conventional "temporary failure, try again" code (`EX_TEMPFAIL`), which is exactly what a pause is. Distinct codes let the benchmark grade every outcome without parsing error messages.
 
 ## Step 4.3: Check your files
 

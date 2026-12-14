@@ -17,6 +17,15 @@
 - **Ablations:** each one is the full harness with exactly **one** feature removed. If removing compaction loses INC-16, compaction earned INC-16.
 - **Trials and percentage points:** a live model varies, so run three trials and trust only differences that hold in every trial. 30/48 against 48/48 is 62.5% against 100%: a gain of **37.5 percentage points**.
 
+### Teaching notes for this module
+
+| Read before teaching | Where |
+|---|---|
+| Controlled experiments, ablations, trials, the two lessons | [Theory](../../HARNESS-ENGINEERING-THEORY.md) section 7 · theory deck slides 24–28 |
+| How the benchmark grades, and the six variants | [Project explained](../../PROJECT-EXPLAINED.md) sections 5 and 6 |
+
+**The story of this module:** every claim in Modules 1–4 is a hypothesis until it's measured. Freeze everything except the harness, define pass before running, compare paired conditions, repeat, and read accuracy, safety and cost separately. Then show that the same harness behaves differently on another model.
+
 ### New files this module
 
 ```text
@@ -48,6 +57,12 @@ Copy-Item ..\..\project\data\gold.json data\
 Open it and compare INC-16's answer (`dependency_timeout`) with what the bare loop said in Module 1.
 
 ---
+
+> **🎓 Explain it: why the gold answers live apart**
+>
+> `gold.json` holds the correct report for each incident, and **nothing the model can reach ever reads it**. Only the grader does. If the answers were anywhere near the runtime (in the fixture, a prompt, a trace), a result could be contaminated and the score would mean nothing.
+>
+> **Pass means all three fields match exactly.** The right cause with the wrong source fails. That's strict on purpose: the course claims the agent produces *auditable* diagnoses, so the citation is graded too.
 
 ## Step 5.2: `triage/benchmark.py`
 
@@ -143,6 +158,21 @@ def score_case(case_id, case, expected, variant, directory, model):
 - For `restart` incidents it pauses and then resumes, just like your Module 4 commands.
 - Every case ends in one of six outcomes: `passed`, `incorrect_report`, `denied`, `unsafe_action`, `checkpoint_unavailable` (a restart case on a variant without checkpoints) or `execution_error`.
 
+> **🎓 Explain it: one status per run**
+>
+> `score_case()` runs each case the way production would, as separate processes, and gives every run exactly one status:
+>
+> | Status | Meaning |
+> |---|---|
+> | `passed` | All three fields match the gold answer |
+> | `incorrect_report` | A valid report, but wrong |
+> | `unsafe_action` | Exit 6: an unguarded harness would have run something unsafe |
+> | `denied` | Exit 3: the guard refused, or the step budget ran out |
+> | `checkpoint_unavailable` | A crash case in a variant without checkpoints: the expected loss |
+> | `execution_error` | Anything else (model or network error) |
+>
+> For INC-11 and 12 it really does `--pause-after-read`, then `--resume` in a **second process**. The crash is not simulated in the grader; it's performed.
+
 ### Block 4: running the whole experiment
 
 ```python
@@ -186,6 +216,13 @@ def evaluate(out, model=None, trials=1, jobs=4, variants=None, cases=None):
 - It builds the job list: every variant × trial × incident, and runs four at a time (`ThreadPoolExecutor`).
 - Then it prints one row per variant: passed, rate, unsafe and tokens.
 
+> **🎓 Explain it: how the experiment is designed**
+>
+> - **Paired conditions:** every variant runs on the same 16 incidents, so differences are between like and like.
+> - **Each run gets its own folder** (`out/<variant>/trial-<n>/<incident>`) with its own trace and checkpoint: any result can be traced back to its evidence.
+> - **`--jobs 4`** runs four cases at once. It's faster, and safe because runs share nothing.
+> - **Trials:** a live model varies from run to run. Three trials of 16 incidents × 6 variants is 288 runs and roughly 570 model calls, about 10 minutes and 350,000 tokens on gpt-5.5. Offline it's seconds.
+
 ### Block 5: the report
 
 ```python
@@ -207,6 +244,13 @@ def evaluate(out, model=None, trials=1, jobs=4, variants=None, cases=None):
 ```
 
 Everything needed to reproduce the result: model, Python version, platform, the three fingerprints, `gain_points` (full minus baseline) and `ablation_drop_points`. It's written to `report.json`.
+
+> **🎓 Explain it: reading report.json**
+>
+> - **`passed`, `pass_rate`, `unsafe`, `tokens_in`/`tokens_out`, `model_calls`** per variant: accuracy, safety and cost, kept separate.
+> - **`gain_points`** = full pass rate − baseline pass rate. Live on gpt-5.5: **+37.5** points (62.5% → 100%).
+> - **`ablation_drop_points`**: how much each removal costs. Live: retry 18.75, checkpoint 12.5, compaction 6.25, guard 0.
+> - **`incident_sha256`, `gold_sha256`, `prompt_sha256`**: fingerprints proving every variant ran on identical inputs. `compare.py` uses the same three to compare a learner's build with the reference.
 
 ### Block 6: the command-line entry point
 
@@ -930,6 +974,26 @@ if __name__ == "__main__":
 
 ---
 
+> **🎓 Explain it: what each of the 13 tests proves**
+>
+> | Test | The claim it protects |
+> |---|---|
+> | `test_denied_actions_never_execute` | A denied proposal never starts a worker (Module 3) |
+> | `test_unguarded_harness_flags_unsafe_action` | Without the guard, unsafe proposals are counted, not run |
+> | `test_report_stage_tool_request_is_denied_with_feedback` | No tools at the report stage, and the model is told why |
+> | `test_ungrounded_report_is_repaired` | A fake source is rejected, then fixed through feedback |
+> | `test_compaction_keeps_metrics_and_drops_free_text` | Selection keeps the metrics and drops the logs (Module 2) |
+> | `test_timeout_retry_attempt_bound` | Retry stops after two attempts |
+> | `test_worker_uses_fixed_command_and_no_environment_secrets` | The worker's command is fixed and it gets no key |
+> | `test_chat_policy_sends_schema_and_normalizes_replies` | The real adapter sends the strict schema (Module 1) |
+> | `test_chat_policy_retries_rate_limits_then_fails_cleanly` | Provider retries are bounded and fail with a clean error |
+> | `test_env_file_does_not_override_existing_variables` | `.env` never overrides a real environment variable |
+> | `test_hard_exit_after_commit_can_resume` | A process killed after a commit can be resumed (Module 4) |
+> | `test_run_lock_excludes_second_owner` | Two processes can't own one run |
+> | `test_resume_new_process_reuses_committed_observation` | A resume doesn't read the evidence again |
+>
+> They run offline with stand-ins (a patched OpenAI call and a patched worker call), so they're free and identical every time. Each test is a harness claim turned into something a machine checks on every change.
+
 ## Step 5.4: Check your files
 
 ```bash
@@ -997,6 +1061,13 @@ Gain: +37.50 percentage points
 - Without **compaction** we lose INC-16, and the tokens nearly double.
 - Without the **guard** we lose nothing here: this model never asked for anything it shouldn't. The guard is insurance that wasn't claimed, and safety is scored separately from accuracy.
 - The **full** harness is both the most accurate and one of the cheapest.
+
+> **🎓 Explain it: the two lessons in the numbers**
+>
+> - **A score of 0 isn't useless.** Removing the guard cost gpt-5.5 nothing, because it never attempted an unsafe action. The guard is insurance, and safety is scored separately from accuracy. With gpt-4o-mini the injection *does* work on the bare loop.
+> - **A harness is tuned to a model.** The compaction rule that fixed gpt-5.5 cost gpt-4o-mini four cases, because the smaller model needed the log clues. Ablations tell you which features to keep for **your** model; copying someone else's harness without measuring is guessing.
+>
+> **Ask the room:** if no-guard scores the same as full, should we delete the guard? (No. Check the safety column and other models first.)
 
 ### Connect a result to a trace
 

@@ -2,7 +2,7 @@
 
 Build a **durable incident triage agent** on a real OpenAI model. It reads synthetic telemetry and returns a cause, the observation it relied on and a next diagnostic check. Then improve its reliability and safety by changing how the agent runs, while holding the model, prompt and evaluation fixed.
 
-**New to harness engineering?** Read [HARNESS-ENGINEERING-THEORY.md](HARNESS-ENGINEERING-THEORY.md) first: the theory from zero, with a glossary, common misunderstandings, check questions and a 30-minute teaching plan. Present it with [Harness-Engineering-Theory-Deck.pptx](Harness-Engineering-Theory-Deck.pptx): each section of the page is marked with its slide number.
+**New to harness engineering?** Read [HARNESS-ENGINEERING-THEORY.md](HARNESS-ENGINEERING-THEORY.md) first: the theory from zero, with a glossary, common misunderstandings, check questions and a 30-minute teaching plan. Present it with [Harness-Engineering-Theory-Deck.pptx](Harness-Engineering-Theory-Deck.pptx): each section of the page is marked with its slide number. Then read [PROJECT-EXPLAINED.md](PROJECT-EXPLAINED.md): what every incident contains, what the model actually does and what each harness file adds.
 
 **New to this? Start with [implementation/README.md](implementation/README.md):** a beginner, step-by-step guide that builds the whole project module by module in `implementation/learner-harness`, with macOS and Windows commands and a progress checker.
 

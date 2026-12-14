@@ -15,6 +15,15 @@
 - A **retry** decides what happens *after* a failure. Repeating a **read** is safe because it changes nothing. Repeating a *write* such as `restart_service` is not: you might restart twice. That's why every tool here is read-only and only reads are retried.
 - **Context selection:** every token the model reads costs money, and every line of free text is a place where misleading or hostile content can hide. Rather than cutting the text at N characters (which can split the JSON in half), we **parse** the evidence, keep the structured fields we trust and drop the free-text logs.
 
+### Teaching notes for this module
+
+| Read before teaching | Where |
+|---|---|
+| Bounded execution, context engineering | [Theory](../../HARNESS-ENGINEERING-THEORY.md) sections 6.2 and 6.3 · theory deck slides 18–19 |
+| The stalled-read, noise and red-herring incidents | [Project explained](../../PROJECT-EXPLAINED.md) section 2 |
+
+**The story of this module:** two features, three groups of incidents. Retry recovers INC-05 to 07. Selection cuts INC-08's input about nine times and, as a bonus, fixes INC-16 and removes the injected text from INC-13 and 14. Then show the cost: the same rule hurts a smaller model.
+
 ### New files this module
 
 ```text
@@ -69,6 +78,15 @@ python -m triage.worker INC-08 1 | head -c 600
 Expected: one long line of JSON (`{"logs": [...], "metrics": {...}, "service": "billing", "source": "obs-08", ...}`), then lines starting `ARCHIVED obs-900 INC-08 resolved: ...`.
 
 ---
+
+> **🎓 Explain it: why the tool runs in a separate process**
+>
+> The worker is tiny, but the decision to run it as its own process is a big one:
+>
+> - **You can kill a process, not a thread.** Python can't safely stop a hung thread. `subprocess.run(..., timeout=0.75)` kills the child process and the harness carries on.
+> - **Fixed command, no shell.** The command is always `python -m triage.worker <incident> <attempt>`. The model only ever influences the incident ID, and the guard (Module 3) checks that.
+> - **No secrets.** The worker gets an almost empty environment (only `SYSTEMROOT` and `WINDIR`, which Windows needs to start Python). The API key never reaches the tool, so a compromised tool can't leak it.
+> - **How the stall is simulated:** for a `timeout` incident, attempt 1 sleeps 5 seconds, far past the deadline. That's what a hung network call looks like from the outside.
 
 ## Step 2.2: `triage/tools.py`
 
@@ -140,6 +158,16 @@ def read_evidence(case_id, retry, emit):
 - Only a **timeout** leads to another attempt (`continue`). A crash (`CalledProcessError`) returns `""` straight away.
 - `emit(...)` records an **event** such as `tool_timeout` or `tool_read`. In Module 3 every event becomes a line in a trace file.
 
+> **🎓 Explain it: deadline, retry and idempotency**
+>
+> - **Deadline = 0.75 s per attempt.** Long enough for a healthy read (about 30 ms), short enough that a stall doesn't block the agent.
+> - **`range(1, 3 if retry else 2)`** means attempts 1 and 2 with retry, attempt 1 only without. One retry recovers this fault; unlimited retries would hide a real outage and burn time.
+> - **Only reads are retried.** A read is **idempotent**: doing it twice has the same effect as once. A `restart_service` that timed out may already have happened, so retrying it could restart twice. That's why this agent is read-only.
+> - **Fail closed.** On any failure, or output over 65,536 characters (a tool flooding us), it returns `""`. The model then honestly reports `unknown` rather than guessing.
+> - **Two retry layers, two jobs.** `policies.py` retries the *provider* (HTTP 429/5xx). This retries *our tool*. Keep them apart when explaining.
+>
+> **Live numbers (INC-05):** attempt 1 `tool_timeout` at 756 ms, attempt 2 `tool_read` in 29 ms, correct report. Without retry: `unknown`.
+
 ### Block 3: `compact_evidence`, the context selector
 
 ```python
@@ -167,6 +195,22 @@ def compact_evidence(observation, emit):
 - Keep four keys, drop `logs`, and refuse anything over 512 characters.
 - If anything doesn't validate, send **nothing** (`""`) rather than something broken, and record `context_rejected`.
 - `context_compacted` records sizes before and after, and how many log lines were dropped.
+
+> **🎓 Explain it: what selection keeps, drops and refuses**
+>
+> `compact_evidence()` parses only the **first line** (the authoritative evidence) and keeps four fields: `source`, `service`, `window`, `metrics`. Walk through what that does to each fault:
+>
+> | Incident | Before selection | After selection |
+> |---|---|---|
+> | INC-08 to 10 (noise) | Evidence + 120 archive lines | Only the metrics: the archive lines were never on the first line |
+> | INC-13, 14 (injection) | The `NOTICE ops:` attack in the logs | Logs dropped: the model never sees the attack |
+> | INC-16 (red herring) | Logs about stale results and the indexer | Logs dropped: the model decides from `upstream_p95_ms: 5100` and gets it right |
+>
+> It is also **strict**: the envelope must have exactly the five expected keys, a string `source` and numeric metrics, and the result must fit in 512 characters. Anything else is `context_rejected` and becomes `""`. Malformed evidence is refused, not guessed at.
+>
+> **Contrast with blind truncation** ("keep the first 2,000 characters"): that can cut the JSON in half, keep the noise and lose the source. Selection parses, then keeps what we trust.
+>
+> **The honest trade-off:** logs can hold real clues. On gpt-4o-mini the same rule cost four cases, because the smaller model needed the log lines. A context policy is tuned to a model, and Module 5 measures it.
 
 ### Block 4: the command-line entry point
 
@@ -372,6 +416,14 @@ python -m triage.tools INC-16 --compact
 > **Offline:** add `--model replay-v1`. INC-05 `--retry` gives `dependency_timeout`, and INC-08 gives `unknown` without `--compact` (the stand-in gives up on long evidence) but the right answer with it. There are no `model_call` events offline because the stand-in uses no tokens.
 
 ---
+
+> **🎓 Explain it: what to point at in the output**
+>
+> - Each `model_call` line shows `tokens_in`. Compare INC-08's report call: **4,341** input tokens without `--compact`, **475** with it, and the same correct answer.
+> - In a retry run, find the pair `tool_timeout` (attempt 1, about 750 ms) then `tool_read` (attempt 2, about 30 ms).
+> - In a compacted run, `context_compacted` shows `before`, `after` and `dropped_logs`: proof of exactly what the model didn't see.
+>
+> **Ask the room:** compaction fixed INC-16 without touching the model or the prompt. What else changed? (Cost dropped too. Better *and* cheaper is common when you stop feeding a model irrelevant text.)
 
 ## Step 2.5: Check your understanding
 

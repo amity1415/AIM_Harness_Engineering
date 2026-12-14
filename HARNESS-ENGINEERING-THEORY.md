@@ -374,4 +374,4 @@ These are the sources the course was designed around (also cited in [COURSE.md](
 - Anthropic, [Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents)
 - Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
 
-Inside this course: [HLD.md](HLD.md) (architecture and trust boundaries), [LLD.md](LLD.md) (interfaces), [evidence/VERIFICATION.md](evidence/VERIFICATION.md) (verified results and traces) and [implementation/guide/08-walkthrough-live-run.md](implementation/guide/08-walkthrough-live-run.md) (a live run with screenshots).
+Inside this course: [PROJECT-EXPLAINED.md](PROJECT-EXPLAINED.md) (every incident, the model's two calls and each harness file in detail), [HLD.md](HLD.md) (architecture and trust boundaries), [LLD.md](LLD.md) (interfaces), [evidence/VERIFICATION.md](evidence/VERIFICATION.md) (verified results and traces) and [implementation/guide/08-walkthrough-live-run.md](implementation/guide/08-walkthrough-live-run.md) (a live run with screenshots).

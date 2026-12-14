@@ -49,6 +49,8 @@ Follow the guides in order. Don't skip ahead: each module builds on the files of
 
 \* copied from `project/data/`, not typed. These two data files must be byte-for-byte identical so your results are comparable.
 
+**Teaching or want the deeper why?** Every module page (1–5) opens with *Teaching notes for this module* and has **🎓 Explain it** boxes between the code blocks: the reasoning, the live numbers and questions to ask the room, for the code you've just typed. They're optional when you're building alone. The background is in [HARNESS-ENGINEERING-THEORY.md](../HARNESS-ENGINEERING-THEORY.md) (the ideas, with a matching theory deck) and [PROJECT-EXPLAINED.md](../PROJECT-EXPLAINED.md) (the incidents, the model and every file).
+
 ## How every module works
 
 Each module guide follows the same five steps, matching the videos:
