@@ -2,6 +2,23 @@
 
 This page explains harness engineering from zero. Read it before teaching the theory parts of the course or before building Module 1. It assumes you can read a little Python and JSON, and nothing else. Every idea is tied to a real file in `project/` and to the 16 incidents learners work through, so you can point at the code while you explain it.
 
+**Presenting with the deck.** This page goes with [Harness-Engineering-Theory-Deck.pptx](Harness-Engineering-Theory-Deck.pptx) (34 slides). Put the deck on one screen and this page on the other. Every section below starts with a **▶ Slide N** marker: when you reach that slide, read or explain that section. Each slide's speaker notes also hold a short read-out version.
+
+| Slides | Section |
+|---|---|
+| 1–3 | Title, contents, [1. The one-sentence answer](#1-the-one-sentence-answer) |
+| 4–6 | [2. What is an AI agent?](#2-first-what-is-an-ai-agent) |
+| 7–9 | [3. What is a harness?](#3-what-is-a-harness) |
+| 10–11 | [4. Why a better model is not enough](#4-why-a-better-model-is-not-enough) |
+| 12–14 | [5. The core rule](#5-the-core-rule-the-model-proposes-the-harness-decides) |
+| 15–23 | [6. The building blocks](#6-the-building-blocks-of-a-harness) (one slide per block, 17–23) |
+| 24–28 | [7. Controlled experiments](#7-how-you-know-a-harness-works-controlled-experiments) |
+| 29–30 | [8. How the course maps onto the theory](#8-how-the-course-maps-onto-the-theory) |
+| 31 | [9. Common misunderstandings](#9-common-misunderstandings) |
+| 32 | [10. Glossary](#10-glossary) |
+| 33 | [11. Check your understanding](#11-check-your-understanding) |
+| 34 | Key takeaways |
+
 **Contents**
 
 1. [The one-sentence answer](#1-the-one-sentence-answer)
@@ -22,6 +39,8 @@ This page explains harness engineering from zero. Read it before teaching the th
 
 ## 1. The one-sentence answer
 
+> ▶ **Slides 1–3 · title, contents, Harness engineering in one sentence**
+
 > **Harness engineering is making an AI agent reliable and safe by designing the code *around* the language model (what it may do, what it sees, how its steps run, what is saved and how results are checked) while keeping the model itself unchanged.**
 
 The model is the "brain". The harness is everything else: the body, the rules and the safety equipment. In this course the same model goes from **62.5% to 100%** correct on 16 incidents, with 41% fewer tokens, and the only thing that changes is the harness.
@@ -29,6 +48,8 @@ The model is the "brain". The harness is everything else: the body, the rules an
 ---
 
 ## 2. First, what is an AI agent?
+
+> ▶ **Slide 4 (Part 1 divider) · Slide 5 · First, what is an AI agent? · Slide 6 · The task in this course**
 
 A **language model** (LLM) such as gpt-5.5 takes text in and gives text out. On its own it cannot do anything in the world: it cannot open a file, call an API or run a command. It can only *write* that it would like to.
 
@@ -55,6 +76,8 @@ In our project the task is incident triage. An on-call engineer gets an alert su
 
 ## 3. What is a harness?
 
+> ▶ **Slide 7 · An agent is a model plus a harness · Slide 8 · Who does what · Slide 9 · Two ways to picture it**
+
 Think of a horse. The horse is strong and fast but does not know where you want to go. The **harness** (reins, straps, the cart's shafts) turns that power into useful, controlled work. Remove it and the horse still runs, but not reliably where you need it.
 
 An agent is the same: **agent = model + harness**.
@@ -78,6 +101,8 @@ A useful mental model: the model is an extremely well-read new employee who has 
 
 ## 4. Why a better model is not enough
 
+> ▶ **Slide 10 (Part 2 divider) · Slide 11 · Five failures a smarter model can't fix**
+
 People often ask: "Why not just use a smarter model?" Because most real failures happen **at the edges of the model**, where no amount of intelligence helps. The course has 16 synthetic incidents: 4 are clean, and 12 each hide one of these failures:
 
 | Failure | Incidents | What happens without a harness | Why a smarter model can't fix it |
@@ -93,6 +118,8 @@ Every one of these is an *engineering* problem. Each one gets a harness feature,
 ---
 
 ## 5. The core rule: the model proposes, the harness decides
+
+> ▶ **Slide 12 (Part 3 divider) · Slide 13 · The model proposes, the harness decides · Slide 14 · A request is not a control**
 
 This is the single most important idea. Write it on the board.
 
@@ -120,9 +147,13 @@ Every arrow is a **contract**: a fixed data shape. Fixed shapes are what make ea
 
 ## 6. The building blocks of a harness
 
+> ▶ **Slide 15 (Part 4 divider) · Slide 16 · The building blocks at a glance**
+
 Each block below answers one question. They're listed in the order the course builds them.
 
 ### 6.1 Structured output: "What shape may the model reply in?"
+
+> ▶ **Slide 17 · Structured output**
 
 The model must reply in a **strict JSON schema** (see `SCHEMA` in [`policies.py`](project/triage/policies.py)). The `cause` field may only be one of the four known causes, `unknown`, or empty. So the harness never parses free prose, and the model *cannot* invent a fifth cause.
 
@@ -130,6 +161,8 @@ The model must reply in a **strict JSON schema** (see `SCHEMA` in [`policies.py`
 - **Does not guarantee:** the answer is correct. A valid wrong answer is still wrong.
 
 ### 6.2 Bounded execution: "How long may a step take, and may we try again?" (Module 2)
+
+> ▶ **Slide 18 · Bounded execution**
 
 - A **deadline** limits one attempt. Our evidence read gets 0.75 seconds (`TOOL_DEADLINE` in [`tools.py`](project/triage/tools.py)).
 - A **retry policy** says what to do after a failure. We retry a timed-out read once.
@@ -139,6 +172,8 @@ The model must reply in a **strict JSON schema** (see `SCHEMA` in [`policies.py`
 Live result: on INC-05 the first attempt timed out at 756 ms and the second attempt read the evidence in 29 ms. Without retry the answer is `unknown`.
 
 ### 6.3 Context engineering: "What should the model see?" (Module 2)
+
+> ▶ **Slide 19 · Context engineering**
 
 Everything you put in front of the model costs tokens (money and time) and attention, and every free-text line is a place for misleading or hostile content.
 
@@ -151,11 +186,15 @@ Live result: INC-08's report call used 4,341 input tokens without compaction and
 
 ### 6.4 Permissions (the guard): "Is this action allowed?" (Module 3)
 
+> ▶ **Slide 20 · Permissions: the guard**
+
 The guard ([`guard.py`](project/triage/guard.py), `authorize`) lets exactly one thing through: `read_evidence` for **the incident this run was given**. An unknown tool, an extra argument or a different incident ID is refused **before any worker starts**. During the report step, any tool request is refused and turned into feedback.
 
 This is the **principle of least privilege**: give the agent the smallest power that does the job. A hijacked model can then only ask for things that are refused.
 
 ### 6.5 Validation: "Can we trust this report?" (Module 3)
+
+> ▶ **Slide 21 · Validation and repair**
 
 `check_report` in [`guard.py`](project/triage/guard.py) checks that:
 
@@ -169,11 +208,15 @@ If a check fails, the model gets one sentence of feedback and tries again, withi
 
 ### 6.6 Observability (traces): "What actually happened?" (Module 3)
 
+> ▶ **Slide 22 · Traces**
+
 Every decision is written as one JSON line to `trace.jsonl`: run started, model call (with timing and token counts), dispatch allowed or denied, tool read (attempt number, time taken), context compacted, checkpoint saved, report validated, run finished. You debug an agent by **reading its trace**, not by guessing.
 
 Traces never contain the API key, the prompt or raw model replies. Logging secrets is a classic mistake.
 
 ### 6.7 Durable execution: "What if the process dies halfway?" (Module 4)
+
+> ▶ **Slide 23 · Durable execution**
 
 Real agents run for minutes or hours, so processes get killed. The harness saves a **checkpoint** to SQLite after each important step ([`store.py`](project/triage/store.py)): phase `ready` once evidence has been read and selected, phase `done` once a report is validated. A new process with `--resume` continues from the last checkpoint:
 
@@ -188,11 +231,15 @@ Live result: INC-12 was paused (exit code 75), then resumed by a new process (di
 
 ### 6.8 Evaluation: "Did any of this help?" (Module 5)
 
+> ▶ **Slide 24 (Part 5 divider), then section 7**
+
 This is covered in the next section.
 
 ---
 
 ## 7. How you know a harness works: controlled experiments
+
+> ▶ **Slide 25 · Evaluation: a controlled experiment · Slide 26 · Same model, very different reliability · Slide 27 · Ablations · Slide 28 · Two lessons from the numbers**
 
 A harness change is a **hypothesis** ("retry will recover stalled reads") until you measure it. The course uses the same method as a science experiment.
 
@@ -202,7 +249,7 @@ A harness change is a **hypothesis** ("retry will recover stalled reads") until 
 4. **Repeat.** A live model varies from run to run, so run several trials and only trust differences that appear in every trial.
 5. **Score more than accuracy.** Also count unsafe actions and tokens.
 
-Results on gpt-5.5, 16 incidents × 3 trials:
+Results on gpt-5.5, 16 incidents × 3 trials (**slides 26–27**):
 
 | Condition | Correct | Points lost vs full | Explanation |
 |---|---:|---:|---|
@@ -213,13 +260,15 @@ Results on gpt-5.5, 16 incidents × 3 trials:
 | no-checkpoint | | 12.5 | Loses the two crash cases |
 | no-guard | | 0 | This model didn't attempt anything unsafe, so the guard was never needed |
 
-The last row teaches something important: **a feature that scores 0 isn't useless.** The guard is insurance, and the safety score is separate from accuracy. With gpt-4o-mini the injection *does* work on the bare loop.
+The last row teaches something important (**slide 28**): **a feature that scores 0 isn't useless.** The guard is insurance, and the safety score is separate from accuracy. With gpt-4o-mini the injection *does* work on the bare loop.
 
 Second lesson: **a harness is tuned to a model.** The compaction rule that fixed gpt-5.5 cost gpt-4o-mini four cases. Ablations tell you which features to keep for *your* model.
 
 ---
 
 ## 8. How the course maps onto the theory
+
+> ▶ **Slide 29 (Part 6 divider) · Slide 30 · How the course maps onto the theory**
 
 | Theory idea | Module | Code | Incidents it fixes |
 |---|---|---|---|
@@ -229,11 +278,13 @@ Second lesson: **a harness is tuned to a model.** The compaction rule that fixed
 | Checkpoints, resume, run lock, exit codes | 4. Durable execution | `store.py`, `run.py` | INC-11, 12 |
 | Controlled experiments, ablations, trials | 5. Evaluation | `benchmark.py`, `tests/` | (proves the fixes) |
 
-Learners build all of this step by step in [`implementation/`](implementation/README.md). The theory segments of each module are also in [COURSE.md](COURSE.md) and on slides 4–10 of the [teaching deck](Harness-Engineering-Teaching-Deck.pptx).
+Learners build all of this step by step in [`implementation/`](implementation/README.md). The theory segments of each module are also in [COURSE.md](COURSE.md) in the [theory deck](Harness-Engineering-Theory-Deck.pptx) that goes with this page, and on slides 4–10 of the course [teaching deck](Harness-Engineering-Teaching-Deck.pptx).
 
 ---
 
 ## 9. Common misunderstandings
+
+> ▶ **Slide 31 · Common misunderstandings**
 
 | Misunderstanding | Reality |
 |---|---|
@@ -249,6 +300,8 @@ Learners build all of this step by step in [`implementation/`](implementation/RE
 ---
 
 ## 10. Glossary
+
+> ▶ **Slide 32 · Glossary (the slide shows 14 of the 23 terms)**
 
 | Term | Meaning |
 |---|---|
@@ -281,6 +334,8 @@ Learners build all of this step by step in [`implementation/`](implementation/RE
 
 ## 11. Check your understanding
 
+> ▶ **Slide 33 · Check your understanding (show the questions, reveal the answers from here)**
+
 1. **Who decides whether a tool call runs?** The harness (the guard), never the model.
 2. **What does a strict schema guarantee?** The shape and allowed values of the reply, not that it is correct.
 3. **Why may we retry a read but not a restart?** A read is idempotent; a timed-out restart may already have happened.
@@ -294,18 +349,24 @@ Learners build all of this step by step in [`implementation/`](implementation/RE
 
 ## 12. How to teach this in about 30 minutes
 
-| Minutes | Do this | Use |
-|---|---|---|
-| 0–5 | Start with the alert: "checkout is slow". Ask the room how they would diagnose it. Show INC-01's metrics: 50 of 50 DB connections in use. | Section 2 |
-| 5–10 | Draw *agent = model + harness*. Tell the horse-harness or new-employee analogy. | Section 3, slide 5 |
-| 10–15 | Draw the loop and repeat the core rule: *the model proposes, the harness decides*. Contrast a request with a control. | Section 5, slide 6 |
-| 15–22 | Walk through the five failures and ask, for each: "Would a smarter model fix this?" | Section 4, slide 9 |
-| 22–27 | Show the headline: 62.5% → 100%, same model. Explain "freeze everything except the harness". | Section 7, slide 10 |
-| 27–30 | Map the failures to the five modules, then ask two questions from Section 11. | Section 8, slide 3 |
+> ▶ **Slides 1–34 · this is the running order for the whole theory deck**
+
+| Minutes | Do this | Theory deck slides | This page |
+|---|---|---|---|
+| 0–3 | Open with the one-sentence answer and the three numbers. | 1–3 | Section 1 |
+| 3–8 | Start with the alert: "checkout is slow". Ask the room how they would diagnose it. Show INC-01's metrics: 50 of 50 DB connections in use. Explain the agent loop. | 4–6 | Section 2 |
+| 8–12 | Draw *agent = model + harness*. Tell the horse-harness or new-employee analogy. | 7–9 | Section 3 |
+| 12–16 | Walk through the five failures and ask, for each: "Would a smarter model fix this?" | 10–11 | Section 4 |
+| 16–19 | Draw the loop and repeat the core rule: *the model proposes, the harness decides*. Contrast a request with a control. | 12–14 | Section 5 |
+| 19–25 | One minute per building block: the question, the number, the limit. | 15–23 | Section 6 |
+| 25–28 | Show the experiment method, the headline 62.5% → 100%, the ablations and the two lessons. | 24–28 | Section 7 |
+| 28–30 | Map the theory to the five modules, run through the myths, ask two questions, end on the takeaways. | 29–34 | Sections 8–11 |
 
 ---
 
 ## 13. Further reading
+
+> ▶ **Slide 34 · Key takeaways (end the session here)**
 
 These are the sources the course was designed around (also cited in [COURSE.md](COURSE.md)):
 
