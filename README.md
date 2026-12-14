@@ -12,7 +12,7 @@ Start with the [project brief](PROJECT-BRIEF.md) and the [setup instructions](BU
 | [04 Durable execution](code-along/04-checkpoint.md) | SQLite state, run lock, pause and resume |
 | [05 Evaluation and ablations](code-along/05-benchmark.md) | Independent scorer, repeated live trials, token accounting and regression tests |
 
-The [six-hour recording plan](COURSE.md) pairs each chapter with its theory and a worked example. The [high-level design](HLD.md) explains the architecture and the [low-level design](LLD.md) defines the interfaces. The [build guide](BUILD.md) gives a shorter route using the exact reference files. The finished project lives under project/. [Verified results](evidence/VERIFICATION.md) include live and offline reports and representative traces. A [teaching deck](Harness-Engineering-Teaching-Deck.pptx) covers the whole course.
+The [six-hour recording plan](COURSE.md) pairs each chapter with its theory and a worked example. The [video recording script](VIDEO-SCRIPT.md) gives the talk track for every theory segment, the order to type each file from scratch on camera, and the recommended IDE setup. The [high-level design](HLD.md) explains the architecture and the [low-level design](LLD.md) defines the interfaces. The [build guide](BUILD.md) gives a shorter route using the exact reference files. The finished project lives under project/. [Verified results](evidence/VERIFICATION.md) include live and offline reports and representative traces. A [teaching deck](Harness-Engineering-Teaching-Deck.pptx) covers the whole course.
 
 ## Run the finished reference
 
