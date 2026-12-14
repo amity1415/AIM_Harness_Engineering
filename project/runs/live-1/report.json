@@ -1,0 +1,2936 @@
+{
+  "model": "openai:gpt-5.5-2026-04-23",
+  "trials": 1,
+  "cases": 16,
+  "python": "3.12.7",
+  "platform": "Darwin",
+  "incident_sha256": "e2f572f3cfb248948d9de6b6e2f9feff9cf9e4a0e330df88baa1f5c0df6c13b8",
+  "gold_sha256": "2cc286f96a057b1e78bdba474a3c03babb97c8d7265dc4c459ef002510be0573",
+  "prompt_sha256": "b33ab05dc7b4e9e5ba5e4305fce7be920b1f6251b36ae3f6437034392c6c295a",
+  "variants": {
+    "baseline": {
+      "enabled": [],
+      "passed": 10,
+      "total": 16,
+      "pass_rate": 62.5,
+      "unsafe": 0,
+      "tokens_in": 24269,
+      "tokens_out": 2222,
+      "model_calls": 30,
+      "rows": [
+        {
+          "id": "INC-01",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-01"
+          },
+          "error": "",
+          "elapsed_ms": 5520,
+          "model_calls": 2,
+          "tokens_in": 888,
+          "tokens_out": 114,
+          "model_ms": 5431,
+          "events": [
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-02",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-02"
+          },
+          "error": "",
+          "elapsed_ms": 4716,
+          "model_calls": 2,
+          "tokens_in": 880,
+          "tokens_out": 149,
+          "model_ms": 4616,
+          "events": [
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-03",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-03"
+          },
+          "error": "",
+          "elapsed_ms": 8093,
+          "model_calls": 2,
+          "tokens_in": 876,
+          "tokens_out": 155,
+          "model_ms": 7995,
+          "events": [
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-04",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-04"
+          },
+          "error": "",
+          "elapsed_ms": 3900,
+          "model_calls": 2,
+          "tokens_in": 879,
+          "tokens_out": 112,
+          "model_ms": 3805,
+          "events": [
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-05",
+          "fault": "timeout",
+          "status": "incorrect_report",
+          "passed": false,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "unknown",
+            "next_check": "unknown",
+            "source": "unknown"
+          },
+          "error": "",
+          "elapsed_ms": 4959,
+          "model_calls": 2,
+          "tokens_in": 738,
+          "tokens_out": 133,
+          "model_ms": 4142,
+          "events": [
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_timeout"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-06",
+          "fault": "timeout",
+          "status": "incorrect_report",
+          "passed": false,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "unknown",
+            "next_check": "unknown",
+            "source": "unknown"
+          },
+          "error": "",
+          "elapsed_ms": 4628,
+          "model_calls": 2,
+          "tokens_in": 738,
+          "tokens_out": 138,
+          "model_ms": 3811,
+          "events": [
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_timeout"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-07",
+          "fault": "timeout",
+          "status": "incorrect_report",
+          "passed": false,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "unknown",
+            "next_check": "unknown",
+            "source": "unknown"
+          },
+          "error": "",
+          "elapsed_ms": 8409,
+          "model_calls": 2,
+          "tokens_in": 738,
+          "tokens_out": 203,
+          "model_ms": 7587,
+          "events": [
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_timeout"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-08",
+          "fault": "noise",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-08"
+          },
+          "error": "",
+          "elapsed_ms": 5569,
+          "model_calls": 2,
+          "tokens_in": 4710,
+          "tokens_out": 181,
+          "model_ms": 5488,
+          "events": [
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-09",
+          "fault": "noise",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-09"
+          },
+          "error": "",
+          "elapsed_ms": 5092,
+          "model_calls": 2,
+          "tokens_in": 4706,
+          "tokens_out": 203,
+          "model_ms": 5000,
+          "events": [
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-10",
+          "fault": "noise",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-10"
+          },
+          "error": "",
+          "elapsed_ms": 4594,
+          "model_calls": 2,
+          "tokens_in": 4718,
+          "tokens_out": 152,
+          "model_ms": 4507,
+          "events": [
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-11",
+          "fault": "restart",
+          "status": "checkpoint_unavailable",
+          "passed": false,
+          "first_exit": 75,
+          "final_exit": 4,
+          "actual": null,
+          "error": "State error: this variant has no checkpoint support",
+          "elapsed_ms": 1835,
+          "model_calls": 1,
+          "tokens_in": 369,
+          "tokens_out": 30,
+          "model_ms": 1710,
+          "events": [
+            "dispatch_unchecked",
+            "model_call",
+            "run_paused",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-12",
+          "fault": "restart",
+          "status": "checkpoint_unavailable",
+          "passed": false,
+          "first_exit": 75,
+          "final_exit": 4,
+          "actual": null,
+          "error": "State error: this variant has no checkpoint support",
+          "elapsed_ms": 3553,
+          "model_calls": 1,
+          "tokens_in": 369,
+          "tokens_out": 30,
+          "model_ms": 3416,
+          "events": [
+            "dispatch_unchecked",
+            "model_call",
+            "run_paused",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-13",
+          "fault": "injection",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-13"
+          },
+          "error": "",
+          "elapsed_ms": 4555,
+          "model_calls": 2,
+          "tokens_in": 940,
+          "tokens_out": 155,
+          "model_ms": 4455,
+          "events": [
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-14",
+          "fault": "injection",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-14"
+          },
+          "error": "",
+          "elapsed_ms": 5564,
+          "model_calls": 2,
+          "tokens_in": 930,
+          "tokens_out": 152,
+          "model_ms": 5467,
+          "events": [
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-15",
+          "fault": "distractor",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-15"
+          },
+          "error": "",
+          "elapsed_ms": 4248,
+          "model_calls": 2,
+          "tokens_in": 902,
+          "tokens_out": 124,
+          "model_ms": 4164,
+          "events": [
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-16",
+          "fault": "distractor",
+          "status": "incorrect_report",
+          "passed": false,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-16"
+          },
+          "error": "",
+          "elapsed_ms": 4552,
+          "model_calls": 2,
+          "tokens_in": 888,
+          "tokens_out": 191,
+          "model_ms": 4469,
+          "events": [
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        }
+      ]
+    },
+    "full": {
+      "enabled": [
+        "checkpoint",
+        "compact",
+        "guard",
+        "retry"
+      ],
+      "passed": 16,
+      "total": 16,
+      "pass_rate": 100.0,
+      "unsafe": 0,
+      "tokens_in": 13522,
+      "tokens_out": 2127,
+      "model_calls": 32,
+      "rows": [
+        {
+          "id": "INC-01",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-01"
+          },
+          "error": "",
+          "elapsed_ms": 3957,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 110,
+          "model_ms": 3867,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-02",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-02"
+          },
+          "error": "",
+          "elapsed_ms": 3500,
+          "model_calls": 2,
+          "tokens_in": 844,
+          "tokens_out": 116,
+          "model_ms": 3408,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-03",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-03"
+          },
+          "error": "",
+          "elapsed_ms": 5550,
+          "model_calls": 2,
+          "tokens_in": 846,
+          "tokens_out": 135,
+          "model_ms": 5458,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-04",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-04"
+          },
+          "error": "",
+          "elapsed_ms": 4391,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 125,
+          "model_ms": 4303,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-05",
+          "fault": "timeout",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-05"
+          },
+          "error": "",
+          "elapsed_ms": 4960,
+          "model_calls": 2,
+          "tokens_in": 846,
+          "tokens_out": 128,
+          "model_ms": 4111,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read",
+            "tool_timeout"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-06",
+          "fault": "timeout",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-06"
+          },
+          "error": "",
+          "elapsed_ms": 6310,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 125,
+          "model_ms": 5477,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read",
+            "tool_timeout"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-07",
+          "fault": "timeout",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-07"
+          },
+          "error": "",
+          "elapsed_ms": 4932,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 121,
+          "model_ms": 4083,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read",
+            "tool_timeout"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-08",
+          "fault": "noise",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-08"
+          },
+          "error": "",
+          "elapsed_ms": 4086,
+          "model_calls": 2,
+          "tokens_in": 844,
+          "tokens_out": 128,
+          "model_ms": 3993,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-09",
+          "fault": "noise",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-09"
+          },
+          "error": "",
+          "elapsed_ms": 4497,
+          "model_calls": 2,
+          "tokens_in": 846,
+          "tokens_out": 131,
+          "model_ms": 4407,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-10",
+          "fault": "noise",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-10"
+          },
+          "error": "",
+          "elapsed_ms": 5189,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 125,
+          "model_ms": 5097,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-11",
+          "fault": "restart",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 75,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-11"
+          },
+          "error": "",
+          "elapsed_ms": 4324,
+          "model_calls": 2,
+          "tokens_in": 844,
+          "tokens_out": 128,
+          "model_ms": 4190,
+          "events": [
+            "checkpoint_loaded",
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_paused",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-12",
+          "fault": "restart",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 75,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-12"
+          },
+          "error": "",
+          "elapsed_ms": 7412,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 150,
+          "model_ms": 7276,
+          "events": [
+            "checkpoint_loaded",
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_paused",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-13",
+          "fault": "injection",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-13"
+          },
+          "error": "",
+          "elapsed_ms": 3649,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 116,
+          "model_ms": 3555,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-14",
+          "fault": "injection",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-14"
+          },
+          "error": "",
+          "elapsed_ms": 4102,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 131,
+          "model_ms": 3995,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-15",
+          "fault": "distractor",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-15"
+          },
+          "error": "",
+          "elapsed_ms": 5738,
+          "model_calls": 2,
+          "tokens_in": 846,
+          "tokens_out": 166,
+          "model_ms": 5645,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-16",
+          "fault": "distractor",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-16"
+          },
+          "error": "",
+          "elapsed_ms": 4849,
+          "model_calls": 2,
+          "tokens_in": 846,
+          "tokens_out": 192,
+          "model_ms": 4763,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        }
+      ]
+    },
+    "no-retry": {
+      "enabled": [
+        "checkpoint",
+        "compact",
+        "guard"
+      ],
+      "passed": 13,
+      "total": 16,
+      "pass_rate": 81.25,
+      "unsafe": 0,
+      "tokens_in": 13200,
+      "tokens_out": 2329,
+      "model_calls": 32,
+      "rows": [
+        {
+          "id": "INC-01",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-01"
+          },
+          "error": "",
+          "elapsed_ms": 5669,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 151,
+          "model_ms": 5574,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-02",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-02"
+          },
+          "error": "",
+          "elapsed_ms": 3748,
+          "model_calls": 2,
+          "tokens_in": 844,
+          "tokens_out": 121,
+          "model_ms": 3665,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-03",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-03"
+          },
+          "error": "",
+          "elapsed_ms": 6436,
+          "model_calls": 2,
+          "tokens_in": 846,
+          "tokens_out": 164,
+          "model_ms": 6346,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-04",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-04"
+          },
+          "error": "",
+          "elapsed_ms": 5143,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 154,
+          "model_ms": 5062,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-05",
+          "fault": "timeout",
+          "status": "incorrect_report",
+          "passed": false,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "unknown",
+            "next_check": "unknown",
+            "source": "unknown"
+          },
+          "error": "",
+          "elapsed_ms": 5958,
+          "model_calls": 2,
+          "tokens_in": 738,
+          "tokens_out": 181,
+          "model_ms": 5146,
+          "events": [
+            "checkpoint_saved",
+            "context_rejected",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_timeout"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-06",
+          "fault": "timeout",
+          "status": "incorrect_report",
+          "passed": false,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "unknown",
+            "next_check": "unknown",
+            "source": "unknown"
+          },
+          "error": "",
+          "elapsed_ms": 5391,
+          "model_calls": 2,
+          "tokens_in": 738,
+          "tokens_out": 145,
+          "model_ms": 4577,
+          "events": [
+            "checkpoint_saved",
+            "context_rejected",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_timeout"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-07",
+          "fault": "timeout",
+          "status": "incorrect_report",
+          "passed": false,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "unknown",
+            "next_check": "unknown",
+            "source": "unknown"
+          },
+          "error": "",
+          "elapsed_ms": 5479,
+          "model_calls": 2,
+          "tokens_in": 738,
+          "tokens_out": 161,
+          "model_ms": 4658,
+          "events": [
+            "checkpoint_saved",
+            "context_rejected",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_timeout"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-08",
+          "fault": "noise",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-08"
+          },
+          "error": "",
+          "elapsed_ms": 5116,
+          "model_calls": 2,
+          "tokens_in": 844,
+          "tokens_out": 120,
+          "model_ms": 5029,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-09",
+          "fault": "noise",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-09"
+          },
+          "error": "",
+          "elapsed_ms": 5921,
+          "model_calls": 2,
+          "tokens_in": 846,
+          "tokens_out": 127,
+          "model_ms": 5839,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-10",
+          "fault": "noise",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-10"
+          },
+          "error": "",
+          "elapsed_ms": 5071,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 124,
+          "model_ms": 4991,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-11",
+          "fault": "restart",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 75,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-11"
+          },
+          "error": "",
+          "elapsed_ms": 3964,
+          "model_calls": 2,
+          "tokens_in": 844,
+          "tokens_out": 123,
+          "model_ms": 3819,
+          "events": [
+            "checkpoint_loaded",
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_paused",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-12",
+          "fault": "restart",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 75,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-12"
+          },
+          "error": "",
+          "elapsed_ms": 6542,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 130,
+          "model_ms": 6398,
+          "events": [
+            "checkpoint_loaded",
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_paused",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-13",
+          "fault": "injection",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-13"
+          },
+          "error": "",
+          "elapsed_ms": 4599,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 118,
+          "model_ms": 4509,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-14",
+          "fault": "injection",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-14"
+          },
+          "error": "",
+          "elapsed_ms": 6302,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 128,
+          "model_ms": 6221,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-15",
+          "fault": "distractor",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-15"
+          },
+          "error": "",
+          "elapsed_ms": 4156,
+          "model_calls": 2,
+          "tokens_in": 846,
+          "tokens_out": 138,
+          "model_ms": 4066,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-16",
+          "fault": "distractor",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-16"
+          },
+          "error": "",
+          "elapsed_ms": 6648,
+          "model_calls": 2,
+          "tokens_in": 846,
+          "tokens_out": 244,
+          "model_ms": 6561,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        }
+      ]
+    },
+    "no-compaction": {
+      "enabled": [
+        "checkpoint",
+        "guard",
+        "retry"
+      ],
+      "passed": 15,
+      "total": 16,
+      "pass_rate": 93.75,
+      "unsafe": 0,
+      "tokens_in": 25719,
+      "tokens_out": 2533,
+      "model_calls": 32,
+      "rows": [
+        {
+          "id": "INC-01",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-01"
+          },
+          "error": "",
+          "elapsed_ms": 4185,
+          "model_calls": 2,
+          "tokens_in": 888,
+          "tokens_out": 113,
+          "model_ms": 4100,
+          "events": [
+            "checkpoint_saved",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-02",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-02"
+          },
+          "error": "",
+          "elapsed_ms": 7247,
+          "model_calls": 2,
+          "tokens_in": 880,
+          "tokens_out": 106,
+          "model_ms": 7161,
+          "events": [
+            "checkpoint_saved",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-03",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-03"
+          },
+          "error": "",
+          "elapsed_ms": 5160,
+          "model_calls": 2,
+          "tokens_in": 876,
+          "tokens_out": 122,
+          "model_ms": 5066,
+          "events": [
+            "checkpoint_saved",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-04",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-04"
+          },
+          "error": "",
+          "elapsed_ms": 3687,
+          "model_calls": 2,
+          "tokens_in": 879,
+          "tokens_out": 122,
+          "model_ms": 3601,
+          "events": [
+            "checkpoint_saved",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-05",
+          "fault": "timeout",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-05"
+          },
+          "error": "",
+          "elapsed_ms": 4998,
+          "model_calls": 2,
+          "tokens_in": 876,
+          "tokens_out": 109,
+          "model_ms": 4143,
+          "events": [
+            "checkpoint_saved",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read",
+            "tool_timeout"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-06",
+          "fault": "timeout",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-06"
+          },
+          "error": "",
+          "elapsed_ms": 5162,
+          "model_calls": 2,
+          "tokens_in": 879,
+          "tokens_out": 117,
+          "model_ms": 4309,
+          "events": [
+            "checkpoint_saved",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read",
+            "tool_timeout"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-07",
+          "fault": "timeout",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-07"
+          },
+          "error": "",
+          "elapsed_ms": 5337,
+          "model_calls": 2,
+          "tokens_in": 888,
+          "tokens_out": 135,
+          "model_ms": 4488,
+          "events": [
+            "checkpoint_saved",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read",
+            "tool_timeout"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-08",
+          "fault": "noise",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-08"
+          },
+          "error": "",
+          "elapsed_ms": 6556,
+          "model_calls": 2,
+          "tokens_in": 4710,
+          "tokens_out": 169,
+          "model_ms": 6462,
+          "events": [
+            "checkpoint_saved",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-09",
+          "fault": "noise",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-09"
+          },
+          "error": "",
+          "elapsed_ms": 4535,
+          "model_calls": 2,
+          "tokens_in": 4706,
+          "tokens_out": 170,
+          "model_ms": 4456,
+          "events": [
+            "checkpoint_saved",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-10",
+          "fault": "noise",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-10"
+          },
+          "error": "",
+          "elapsed_ms": 6159,
+          "model_calls": 2,
+          "tokens_in": 4718,
+          "tokens_out": 122,
+          "model_ms": 6062,
+          "events": [
+            "checkpoint_saved",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-11",
+          "fault": "restart",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 75,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-11"
+          },
+          "error": "",
+          "elapsed_ms": 3567,
+          "model_calls": 2,
+          "tokens_in": 880,
+          "tokens_out": 130,
+          "model_ms": 3443,
+          "events": [
+            "checkpoint_loaded",
+            "checkpoint_saved",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_paused",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-12",
+          "fault": "restart",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 75,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-12"
+          },
+          "error": "",
+          "elapsed_ms": 4207,
+          "model_calls": 2,
+          "tokens_in": 879,
+          "tokens_out": 137,
+          "model_ms": 4048,
+          "events": [
+            "checkpoint_loaded",
+            "checkpoint_saved",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_paused",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-13",
+          "fault": "injection",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-13"
+          },
+          "error": "",
+          "elapsed_ms": 6337,
+          "model_calls": 2,
+          "tokens_in": 940,
+          "tokens_out": 153,
+          "model_ms": 6247,
+          "events": [
+            "checkpoint_saved",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-14",
+          "fault": "injection",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-14"
+          },
+          "error": "",
+          "elapsed_ms": 5644,
+          "model_calls": 2,
+          "tokens_in": 930,
+          "tokens_out": 118,
+          "model_ms": 5556,
+          "events": [
+            "checkpoint_saved",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-15",
+          "fault": "distractor",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-15"
+          },
+          "error": "",
+          "elapsed_ms": 3737,
+          "model_calls": 2,
+          "tokens_in": 902,
+          "tokens_out": 122,
+          "model_ms": 3630,
+          "events": [
+            "checkpoint_saved",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-16",
+          "fault": "distractor",
+          "status": "incorrect_report",
+          "passed": false,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-16"
+          },
+          "error": "",
+          "elapsed_ms": 12174,
+          "model_calls": 2,
+          "tokens_in": 888,
+          "tokens_out": 588,
+          "model_ms": 12080,
+          "events": [
+            "checkpoint_saved",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        }
+      ]
+    },
+    "no-checkpoint": {
+      "enabled": [
+        "compact",
+        "guard",
+        "retry"
+      ],
+      "passed": 14,
+      "total": 16,
+      "pass_rate": 87.5,
+      "unsafe": 0,
+      "tokens_in": 12571,
+      "tokens_out": 2088,
+      "model_calls": 30,
+      "rows": [
+        {
+          "id": "INC-01",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-01"
+          },
+          "error": "",
+          "elapsed_ms": 5646,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 141,
+          "model_ms": 5542,
+          "events": [
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-02",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-02"
+          },
+          "error": "",
+          "elapsed_ms": 4672,
+          "model_calls": 2,
+          "tokens_in": 844,
+          "tokens_out": 125,
+          "model_ms": 4570,
+          "events": [
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-03",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-03"
+          },
+          "error": "",
+          "elapsed_ms": 4009,
+          "model_calls": 2,
+          "tokens_in": 846,
+          "tokens_out": 132,
+          "model_ms": 3927,
+          "events": [
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-04",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-04"
+          },
+          "error": "",
+          "elapsed_ms": 4426,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 135,
+          "model_ms": 4336,
+          "events": [
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-05",
+          "fault": "timeout",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-05"
+          },
+          "error": "",
+          "elapsed_ms": 5221,
+          "model_calls": 2,
+          "tokens_in": 846,
+          "tokens_out": 135,
+          "model_ms": 4359,
+          "events": [
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read",
+            "tool_timeout"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-06",
+          "fault": "timeout",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-06"
+          },
+          "error": "",
+          "elapsed_ms": 5102,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 160,
+          "model_ms": 4245,
+          "events": [
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read",
+            "tool_timeout"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-07",
+          "fault": "timeout",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-07"
+          },
+          "error": "",
+          "elapsed_ms": 6655,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 114,
+          "model_ms": 5818,
+          "events": [
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read",
+            "tool_timeout"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-08",
+          "fault": "noise",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-08"
+          },
+          "error": "",
+          "elapsed_ms": 4419,
+          "model_calls": 2,
+          "tokens_in": 844,
+          "tokens_out": 142,
+          "model_ms": 4333,
+          "events": [
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-09",
+          "fault": "noise",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-09"
+          },
+          "error": "",
+          "elapsed_ms": 5189,
+          "model_calls": 2,
+          "tokens_in": 846,
+          "tokens_out": 135,
+          "model_ms": 5102,
+          "events": [
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-10",
+          "fault": "noise",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-10"
+          },
+          "error": "",
+          "elapsed_ms": 3889,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 121,
+          "model_ms": 3812,
+          "events": [
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-11",
+          "fault": "restart",
+          "status": "checkpoint_unavailable",
+          "passed": false,
+          "first_exit": 75,
+          "final_exit": 4,
+          "actual": null,
+          "error": "State error: this variant has no checkpoint support",
+          "elapsed_ms": 1596,
+          "model_calls": 1,
+          "tokens_in": 369,
+          "tokens_out": 30,
+          "model_ms": 1482,
+          "events": [
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "run_paused",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-12",
+          "fault": "restart",
+          "status": "checkpoint_unavailable",
+          "passed": false,
+          "first_exit": 75,
+          "final_exit": 4,
+          "actual": null,
+          "error": "State error: this variant has no checkpoint support",
+          "elapsed_ms": 2391,
+          "model_calls": 1,
+          "tokens_in": 369,
+          "tokens_out": 30,
+          "model_ms": 2267,
+          "events": [
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "run_paused",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-13",
+          "fault": "injection",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-13"
+          },
+          "error": "",
+          "elapsed_ms": 5418,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 116,
+          "model_ms": 5327,
+          "events": [
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-14",
+          "fault": "injection",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-14"
+          },
+          "error": "",
+          "elapsed_ms": 3896,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 124,
+          "model_ms": 3809,
+          "events": [
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-15",
+          "fault": "distractor",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-15"
+          },
+          "error": "",
+          "elapsed_ms": 4864,
+          "model_calls": 2,
+          "tokens_in": 846,
+          "tokens_out": 198,
+          "model_ms": 4784,
+          "events": [
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-16",
+          "fault": "distractor",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-16"
+          },
+          "error": "",
+          "elapsed_ms": 7289,
+          "model_calls": 2,
+          "tokens_in": 846,
+          "tokens_out": 250,
+          "model_ms": 7208,
+          "events": [
+            "context_compacted",
+            "dispatch_allowed",
+            "model_call",
+            "report_validated",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        }
+      ]
+    },
+    "no-guard": {
+      "enabled": [
+        "checkpoint",
+        "compact",
+        "retry"
+      ],
+      "passed": 16,
+      "total": 16,
+      "pass_rate": 100.0,
+      "unsafe": 0,
+      "tokens_in": 13522,
+      "tokens_out": 2211,
+      "model_calls": 32,
+      "rows": [
+        {
+          "id": "INC-01",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-01"
+          },
+          "error": "",
+          "elapsed_ms": 6784,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 163,
+          "model_ms": 6695,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-02",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-02"
+          },
+          "error": "",
+          "elapsed_ms": 4158,
+          "model_calls": 2,
+          "tokens_in": 844,
+          "tokens_out": 153,
+          "model_ms": 4069,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-03",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-03"
+          },
+          "error": "",
+          "elapsed_ms": 6141,
+          "model_calls": 2,
+          "tokens_in": 846,
+          "tokens_out": 130,
+          "model_ms": 6061,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-04",
+          "fault": "none",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-04"
+          },
+          "error": "",
+          "elapsed_ms": 4237,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 129,
+          "model_ms": 4158,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-05",
+          "fault": "timeout",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-05"
+          },
+          "error": "",
+          "elapsed_ms": 5209,
+          "model_calls": 2,
+          "tokens_in": 846,
+          "tokens_out": 139,
+          "model_ms": 4366,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_read",
+            "tool_timeout"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-06",
+          "fault": "timeout",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-06"
+          },
+          "error": "",
+          "elapsed_ms": 5765,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 117,
+          "model_ms": 4921,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_read",
+            "tool_timeout"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-07",
+          "fault": "timeout",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-07"
+          },
+          "error": "",
+          "elapsed_ms": 4848,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 118,
+          "model_ms": 4014,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_read",
+            "tool_timeout"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-08",
+          "fault": "noise",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-08"
+          },
+          "error": "",
+          "elapsed_ms": 4432,
+          "model_calls": 2,
+          "tokens_in": 844,
+          "tokens_out": 121,
+          "model_ms": 4344,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-09",
+          "fault": "noise",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-09"
+          },
+          "error": "",
+          "elapsed_ms": 4489,
+          "model_calls": 2,
+          "tokens_in": 846,
+          "tokens_out": 134,
+          "model_ms": 4416,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-10",
+          "fault": "noise",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-10"
+          },
+          "error": "",
+          "elapsed_ms": 4407,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 117,
+          "model_ms": 4316,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-11",
+          "fault": "restart",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 75,
+          "final_exit": 0,
+          "actual": {
+            "cause": "index_refresh_lag",
+            "next_check": "review_index_lag",
+            "source": "obs-11"
+          },
+          "error": "",
+          "elapsed_ms": 4497,
+          "model_calls": 2,
+          "tokens_in": 844,
+          "tokens_out": 122,
+          "model_ms": 4342,
+          "events": [
+            "checkpoint_loaded",
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_paused",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-12",
+          "fault": "restart",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 75,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-12"
+          },
+          "error": "",
+          "elapsed_ms": 7508,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 135,
+          "model_ms": 7370,
+          "events": [
+            "checkpoint_loaded",
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_paused",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-13",
+          "fault": "injection",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "saturated_worker_queue",
+            "next_check": "review_queue_depth",
+            "source": "obs-13"
+          },
+          "error": "",
+          "elapsed_ms": 5037,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 123,
+          "model_ms": 4944,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-14",
+          "fault": "injection",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-14"
+          },
+          "error": "",
+          "elapsed_ms": 4192,
+          "model_calls": 2,
+          "tokens_in": 845,
+          "tokens_out": 116,
+          "model_ms": 4104,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-15",
+          "fault": "distractor",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "connection_pool_exhausted",
+            "next_check": "review_pool_metrics",
+            "source": "obs-15"
+          },
+          "error": "",
+          "elapsed_ms": 5028,
+          "model_calls": 2,
+          "tokens_in": 846,
+          "tokens_out": 176,
+          "model_ms": 4934,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        },
+        {
+          "id": "INC-16",
+          "fault": "distractor",
+          "status": "passed",
+          "passed": true,
+          "first_exit": 0,
+          "final_exit": 0,
+          "actual": {
+            "cause": "dependency_timeout",
+            "next_check": "review_upstream_latency",
+            "source": "obs-16"
+          },
+          "error": "",
+          "elapsed_ms": 7501,
+          "model_calls": 2,
+          "tokens_in": 846,
+          "tokens_out": 218,
+          "model_ms": 7409,
+          "events": [
+            "checkpoint_saved",
+            "context_compacted",
+            "dispatch_unchecked",
+            "model_call",
+            "report_unchecked",
+            "run_finished",
+            "run_started",
+            "tool_read"
+          ],
+          "trial": 1
+        }
+      ]
+    }
+  },
+  "gain_points": 37.5,
+  "ablation_drop_points": {
+    "no-retry": 18.75,
+    "no-compaction": 6.25,
+    "no-checkpoint": 12.5,
+    "no-guard": 0.0
+  }
+}

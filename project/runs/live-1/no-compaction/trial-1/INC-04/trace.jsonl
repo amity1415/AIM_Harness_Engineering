@@ -1,0 +1,9 @@
+{"utc": "2026-12-14T15:06:56.160727+00:00", "pid": 8146, "incident": "INC-04", "event": "run_started", "variant": "no-compaction"}
+{"utc": "2026-12-14T15:06:57.511914+00:00", "pid": 8146, "incident": "INC-04", "event": "model_call", "step": 1, "ms": 1351, "attempts": 1, "tokens_in": 369, "tokens_out": 30}
+{"utc": "2026-12-14T15:06:57.512293+00:00", "pid": 8146, "incident": "INC-04", "event": "dispatch_allowed", "tool": "read_evidence"}
+{"utc": "2026-12-14T15:06:57.542658+00:00", "pid": 8146, "incident": "INC-04", "event": "tool_read", "attempt": 1, "chars": 382, "ms": 30}
+{"utc": "2026-12-14T15:06:57.543328+00:00", "pid": 8146, "incident": "INC-04", "event": "checkpoint_saved", "phase": "ready"}
+{"utc": "2026-12-14T15:06:59.793931+00:00", "pid": 8146, "incident": "INC-04", "event": "model_call", "step": 2, "ms": 2250, "attempts": 1, "tokens_in": 510, "tokens_out": 92}
+{"utc": "2026-12-14T15:06:59.794143+00:00", "pid": 8146, "incident": "INC-04", "event": "report_validated", "step": 2}
+{"utc": "2026-12-14T15:06:59.794701+00:00", "pid": 8146, "incident": "INC-04", "event": "checkpoint_saved", "phase": "done"}
+{"utc": "2026-12-14T15:06:59.794744+00:00", "pid": 8146, "incident": "INC-04", "event": "run_finished"}

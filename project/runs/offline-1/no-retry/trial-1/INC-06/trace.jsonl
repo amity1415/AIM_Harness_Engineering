@@ -1,0 +1,8 @@
+{"utc": "2026-12-14T15:05:39.544400+00:00", "pid": 7792, "incident": "INC-06", "event": "run_started", "variant": "no-retry"}
+{"utc": "2026-12-14T15:05:39.544698+00:00", "pid": 7792, "incident": "INC-06", "event": "dispatch_allowed", "tool": "read_evidence"}
+{"utc": "2026-12-14T15:05:40.298177+00:00", "pid": 7792, "incident": "INC-06", "event": "tool_timeout", "attempt": 1, "ms": 753}
+{"utc": "2026-12-14T15:05:40.298350+00:00", "pid": 7792, "incident": "INC-06", "event": "context_rejected", "chars": 0}
+{"utc": "2026-12-14T15:05:40.298675+00:00", "pid": 7792, "incident": "INC-06", "event": "checkpoint_saved", "phase": "ready"}
+{"utc": "2026-12-14T15:05:40.298763+00:00", "pid": 7792, "incident": "INC-06", "event": "report_validated", "step": 2}
+{"utc": "2026-12-14T15:05:40.299018+00:00", "pid": 7792, "incident": "INC-06", "event": "checkpoint_saved", "phase": "done"}
+{"utc": "2026-12-14T15:05:40.299060+00:00", "pid": 7792, "incident": "INC-06", "event": "run_finished"}

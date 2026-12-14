@@ -1,0 +1,9 @@
+{"utc": "2026-12-14T15:07:19.745064+00:00", "pid": 8208, "incident": "INC-06", "event": "run_started", "variant": "no-checkpoint"}
+{"utc": "2026-12-14T15:07:21.571986+00:00", "pid": 8208, "incident": "INC-06", "event": "model_call", "step": 1, "ms": 1827, "attempts": 1, "tokens_in": 369, "tokens_out": 58}
+{"utc": "2026-12-14T15:07:21.572117+00:00", "pid": 8208, "incident": "INC-06", "event": "dispatch_allowed", "tool": "read_evidence"}
+{"utc": "2026-12-14T15:07:22.326827+00:00", "pid": 8208, "incident": "INC-06", "event": "tool_timeout", "attempt": 1, "ms": 755}
+{"utc": "2026-12-14T15:07:22.356671+00:00", "pid": 8208, "incident": "INC-06", "event": "tool_read", "attempt": 2, "chars": 382, "ms": 29}
+{"utc": "2026-12-14T15:07:22.356898+00:00", "pid": 8208, "incident": "INC-06", "event": "context_compacted", "before": 382, "after": 264, "dropped_logs": 2}
+{"utc": "2026-12-14T15:07:24.775439+00:00", "pid": 8208, "incident": "INC-06", "event": "model_call", "step": 2, "ms": 2418, "attempts": 1, "tokens_in": 476, "tokens_out": 102}
+{"utc": "2026-12-14T15:07:24.775866+00:00", "pid": 8208, "incident": "INC-06", "event": "report_validated", "step": 2}
+{"utc": "2026-12-14T15:07:24.776028+00:00", "pid": 8208, "incident": "INC-06", "event": "run_finished"}

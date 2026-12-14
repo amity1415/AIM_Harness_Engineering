@@ -1,0 +1,10 @@
+{"utc": "2026-12-14T15:06:27.868921+00:00", "pid": 8080, "incident": "INC-15", "event": "run_started", "variant": "full"}
+{"utc": "2026-12-14T15:06:30.017759+00:00", "pid": 8080, "incident": "INC-15", "event": "model_call", "step": 1, "ms": 2149, "attempts": 1, "tokens_in": 369, "tokens_out": 58}
+{"utc": "2026-12-14T15:06:30.018107+00:00", "pid": 8080, "incident": "INC-15", "event": "dispatch_allowed", "tool": "read_evidence"}
+{"utc": "2026-12-14T15:06:30.050611+00:00", "pid": 8080, "incident": "INC-15", "event": "tool_read", "attempt": 1, "chars": 472, "ms": 32}
+{"utc": "2026-12-14T15:06:30.050815+00:00", "pid": 8080, "incident": "INC-15", "event": "context_compacted", "before": 472, "after": 263, "dropped_logs": 3}
+{"utc": "2026-12-14T15:06:30.051222+00:00", "pid": 8080, "incident": "INC-15", "event": "checkpoint_saved", "phase": "ready"}
+{"utc": "2026-12-14T15:06:33.547758+00:00", "pid": 8080, "incident": "INC-15", "event": "model_call", "step": 2, "ms": 3496, "attempts": 1, "tokens_in": 477, "tokens_out": 108}
+{"utc": "2026-12-14T15:06:33.548114+00:00", "pid": 8080, "incident": "INC-15", "event": "report_validated", "step": 2}
+{"utc": "2026-12-14T15:06:33.548870+00:00", "pid": 8080, "incident": "INC-15", "event": "checkpoint_saved", "phase": "done"}
+{"utc": "2026-12-14T15:06:33.548952+00:00", "pid": 8080, "incident": "INC-15", "event": "run_finished"}

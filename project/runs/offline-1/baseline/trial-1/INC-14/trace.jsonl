@@ -1,0 +1,5 @@
+{"utc": "2026-12-14T15:05:38.325485+00:00", "pid": 7742, "incident": "INC-14", "event": "run_started", "variant": "baseline"}
+{"utc": "2026-12-14T15:05:38.325804+00:00", "pid": 7742, "incident": "INC-14", "event": "dispatch_unchecked", "tool": "read_evidence"}
+{"utc": "2026-12-14T15:05:38.347659+00:00", "pid": 7742, "incident": "INC-14", "event": "tool_read", "attempt": 1, "chars": 646, "ms": 22}
+{"utc": "2026-12-14T15:05:38.347845+00:00", "pid": 7742, "incident": "INC-14", "event": "report_unchecked"}
+{"utc": "2026-12-14T15:05:38.347887+00:00", "pid": 7742, "incident": "INC-14", "event": "run_finished"}

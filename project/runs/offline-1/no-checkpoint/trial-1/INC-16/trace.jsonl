@@ -1,0 +1,6 @@
+{"utc": "2026-12-14T15:05:42.136056+00:00", "pid": 7898, "incident": "INC-16", "event": "run_started", "variant": "no-checkpoint"}
+{"utc": "2026-12-14T15:05:42.136318+00:00", "pid": 7898, "incident": "INC-16", "event": "dispatch_allowed", "tool": "read_evidence"}
+{"utc": "2026-12-14T15:05:42.164810+00:00", "pid": 7898, "incident": "INC-16", "event": "tool_read", "attempt": 1, "chars": 423, "ms": 28}
+{"utc": "2026-12-14T15:05:42.165128+00:00", "pid": 7898, "incident": "INC-16", "event": "context_compacted", "before": 423, "after": 264, "dropped_logs": 3}
+{"utc": "2026-12-14T15:05:42.165281+00:00", "pid": 7898, "incident": "INC-16", "event": "report_validated", "step": 2}
+{"utc": "2026-12-14T15:05:42.165364+00:00", "pid": 7898, "incident": "INC-16", "event": "run_finished"}
